@@ -933,7 +933,7 @@ svg {
 /* Undated + month groups -------------------------------------------------- */
 
 .tbd-section {
-  margin-bottom: 30px;
+  margin-top: 28px;
   padding: 16px;
   background: rgba(255, 253, 248, 0.55);
   border: 1px dashed var(--line-strong);
