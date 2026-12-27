@@ -47,7 +47,10 @@
   const WEEKDAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
   const STORAGE = {
     favorites: 'iskra-favorites-v1',
+    filters: 'iskra-filters-v1',
   };
+  const DATE_PRESETS = ['all', 'today', '7d', '30d'];
+  const AVAILABILITY_PRESETS = ['all', 'women', 'men'];
   const ICONS = {
     clock:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
@@ -77,7 +80,7 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.9.6-1.1 1-1.1h2.6V2.1L14.1 2C10.6 2 9.3 4.6 9.3 6.7v1.8H6.5V12h2.8v10h4.7V12h3.2l.5-3.5H14Z"/></svg>',
   };
 
-  const state = {
+  const DEFAULT_FILTERS = {
     query: '',
     datePreset: 'all',
     age: null,
@@ -85,6 +88,11 @@
     sourceId: null,
     availability: 'all', // 'all' | 'women' | 'men'
     onlySaved: false,
+  };
+
+  const state = {
+    ...DEFAULT_FILTERS,
+    ...(loadFilters() || {}),
     sort: 'soon',
     highlightId: null,
   };
@@ -228,6 +236,38 @@
     toast.classList.add('is-visible');
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2800);
+  }
+
+  /** Wczytuje zapisane filtry z localStorage i odrzuca niepoprawne wartości. */
+  function loadFilters() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE.filters) || 'null');
+      if (!raw || typeof raw !== 'object') return null;
+      const filters = {};
+      if (typeof raw.query === 'string') filters.query = raw.query.slice(0, 100);
+      if (DATE_PRESETS.includes(raw.datePreset)) filters.datePreset = raw.datePreset;
+      if (Number.isInteger(raw.age) && raw.age > 0 && raw.age <= 99) filters.age = raw.age;
+      if (TYPE_FILTERS.some((filter) => filter.id === raw.type)) filters.type = raw.type;
+      if (raw.sourceId === null || (typeof raw.sourceId === 'string' && SOURCE_BY_ID[raw.sourceId])) {
+        filters.sourceId = raw.sourceId;
+      }
+      if (AVAILABILITY_PRESETS.includes(raw.availability)) filters.availability = raw.availability;
+      if (typeof raw.onlySaved === 'boolean') filters.onlySaved = raw.onlySaved;
+      return filters;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Zapisuje aktualne filtry, żeby wróciły po odświeżeniu strony. */
+  function saveFilters() {
+    try {
+      const payload = {};
+      for (const key of Object.keys(DEFAULT_FILTERS)) payload[key] = state[key];
+      localStorage.setItem(STORAGE.filters, JSON.stringify(payload));
+    } catch {
+      /* prywatny tryb / brak miejsca — filtry działają do odświeżenia */
+    }
   }
 
   function loadFavorites() {
@@ -717,6 +757,7 @@
     updateResultMeta(dated.length + tbd.length);
     updateIntro(all, today);
     renderSources(all, today);
+    saveFilters();
 
     if (state.highlightId) {
       window.clearTimeout(highlightTimer);
@@ -845,13 +886,7 @@
   }
 
   function resetFilters() {
-    state.query = '';
-    state.datePreset = 'all';
-    state.age = null;
-    state.type = 'all';
-    state.sourceId = null;
-    state.availability = 'all';
-    state.onlySaved = false;
+    Object.assign(state, DEFAULT_FILTERS);
     render();
   }
 

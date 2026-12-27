@@ -8,7 +8,7 @@ Strona jest w 100% statyczna (HTML + CSS + waniliowy JS), bez frameworka i bez b
 
 ## Co potrafi
 
-- **Filtry bez dropdownów**: szukajka, segmenty terminu (wszystkie / dziś / 7 dni / 30 dni), pole „Mój wiek”, segmenty **wolnych miejsc z podziałem na płeć** (wszystkie / kobiety / mężczyźni), zakładki rodzaju wydarzenia, tylko zapisane i filtrowanie po źródle. Domyślne sortowanie: najbliższe terminy.
+- **Filtry bez dropdownów**: szukajka, segmenty terminu (wszystkie / dziś / 7 dni / 30 dni), pole „Mój wiek”, segmenty **wolnych miejsc z podziałem na płeć** (wszystkie / kobiety / mężczyźni), zakładki rodzaju wydarzenia, tylko zapisane i filtrowanie po źródle. Domyślne sortowanie: najbliższe terminy. Aktywne filtry (szukajka, termin, wiek, rodzaj, dostępność, źródło, tylko zapisane) zapisują się w `localStorage` i wracają po odświeżeniu strony; „Wyczyść wszystko” je resetuje.
 - **Ceny i dostępność na karcie**: cena główna + rozbicie K/M, plakietka dostępności + podsumowanie typu „K: 4 wolne · M: lista rezerwowa”. Przy włączonym filtrze płci plakietka zmienia się na „Wolne dla kobiet” / „Wolne dla mężczyzn”, a wydarzenia bez miejsc dla wybranej płci znikają z listy (np. Speed-Dates ma listę rezerwową dla mężczyzn, a Svatka Slow Dating tylko dla kobiet).
 - **Szczegóły w panelu bocznym**: pełny opis, adres i link do mapy, rozbicie cen i dostępności, data sprawdzenia, link do źródła i Facebooka organizatora.
 - **Ulubione** zapisane w `localStorage`.
