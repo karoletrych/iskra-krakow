@@ -16,7 +16,10 @@ for (const file of FILES) {
   await fs.copyFile(path.join(ROOT, file), path.join(OUT, file));
 }
 for (const dir of DIRS) {
-  await fs.cp(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
+  const src = path.join(ROOT, dir);
+  // Puste katalogi (np. assets/) nie trafiają do repozytorium, więc pomijamy brakujące.
+  if (!(await fs.stat(src).catch(() => null))) continue;
+  await fs.cp(src, path.join(OUT, dir), { recursive: true });
 }
 
 console.log('Zbudowano dist/');
