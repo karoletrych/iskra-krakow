@@ -1,0 +1,23 @@
+{
+  "name": "iskra-krakow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Iskra Kraków – agregator speed datingów, slow datingów i randek tematycznych w Krakowie.",
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "krakow",
+    "speed-dating",
+    "agregator",
+    "wydarzenia"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "cheerio": "^1.2.0"
+  }
+}
