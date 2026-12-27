@@ -16,14 +16,6 @@
     { id: 'queer', label: 'Queer' },
     { id: 'faith', label: 'Wiara' },
   ];
-  const LOCAL_TYPE_LABELS = {
-    speed: 'Speed dating',
-    slow: 'Slow dating',
-    themed: 'Tematyczne',
-    party: 'Impreza singli',
-    queer: 'Queer',
-    faith: 'Wiara',
-  };
   const MONTHS_GEN = [
     'stycznia',
     'lutego',
@@ -55,7 +47,6 @@
   const WEEKDAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
   const STORAGE = {
     favorites: 'iskra-favorites-v1',
-    local: 'iskra-local-events-v1',
   };
   const ICONS = {
     clock:
@@ -99,10 +90,8 @@
   };
 
   let favorites = loadFavorites();
-  let localEvents = loadLocalEvents();
-  let activeOverlay = null; // { type: 'drawer' | 'modal', root, returnFocus }
+  let activeOverlay = null; // { type: 'drawer', root, returnFocus }
   let currentDrawerId = null;
-  let modalEventId = null;
   let toastTimer = null;
   let highlightTimer = null;
 
@@ -258,32 +247,12 @@
     }
   }
 
-  function loadLocalEvents() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE.local) || '[]');
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter((event) => event && event.id && event.title && event.date && event.start);
-    } catch {
-      return [];
-    }
-  }
-
-  function saveLocalEvents() {
-    try {
-      localStorage.setItem(STORAGE.local, JSON.stringify(localEvents));
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
   /* ------------------------------------------------------------------------
      Model wydarzeń
      ------------------------------------------------------------------------ */
 
   function prepareEvent(event) {
     const source = SOURCE_BY_ID[event.sourceId];
-    const isLocal = Boolean(event.local || event.sourceId === 'local');
     const offers = Array.isArray(event.offers) ? event.offers : [];
     const price = event.price || { from: null, to: null, note: null };
     const categories = Array.isArray(event.categories) ? event.categories : [];
@@ -296,26 +265,25 @@
         event.description,
         event.ageLabel,
         (event.badges || []).join(' '),
-        isLocal ? 'dodane przez Ciebie lokalne' : event.sourceName || source?.name,
+        event.sourceName || source?.name,
         ...categories,
       ].join(' '),
     );
     return {
       ...event,
-      local: isLocal,
       offers,
       price,
       categories,
       badges: Array.isArray(event.badges) ? event.badges : [],
       availability: event.availability || 'unknown',
       _search: search,
-      _sourceColor: isLocal ? '#593ea6' : source?.color || '#ef5638',
-      _monogram: isLocal ? 'TY' : source?.monogram || '??',
+      _sourceColor: source?.color || '#ef5638',
+      _monogram: source?.monogram || '??',
     };
   }
 
   function getAllEvents() {
-    return [...(DATA.events || []), ...localEvents].map(prepareEvent);
+    return (DATA.events || []).map(prepareEvent);
   }
 
   function findEvent(id) {
@@ -439,12 +407,6 @@
     const categories = new Set(event.categories || []);
     const badges = new Set(event.badges || []);
 
-    if (event.local) {
-      add('Dodane przez Ciebie', 'local');
-      (event.categories || []).forEach((category) => add(LOCAL_TYPE_LABELS[category] || category, 'soft'));
-      return tags.slice(0, limit);
-    }
-
     const primary = categories.has('slow')
       ? 'Slow dating'
       : categories.has('speed')
@@ -505,7 +467,7 @@
         from: 0,
         to: 0,
         fromLabel: false,
-        sub: event.local ? 'wg Twojego zgłoszenia' : event.sourceId === 'picme' ? 'zapis przez aplikację PicMe' : 'bezpłatne wejście',
+        sub: event.sourceId === 'picme' ? 'zapis przez aplikację PicMe' : 'bezpłatne wejście',
       };
     }
     const promos = (event.offers || []).filter(
@@ -513,11 +475,11 @@
     );
     let sub;
     if (to != null && to > from) {
-      sub = event.local ? 'wg Twojego zgłoszenia' : 'cena zależy od płci';
+      sub = 'cena zależy od płci';
     } else if (promos.length) {
       sub = `regularnie ${formatPrice(Math.max(...promos.map((item) => item.regularPrice)))}`;
     } else {
-      sub = event.local ? 'wg Twojego zgłoszenia' : 'za osobę';
+      sub = 'za osobę';
     }
     return { unknown: false, free: false, from, to, fromLabel: to != null && to > from, sub };
   }
@@ -602,7 +564,7 @@
     if (priced.length > 1 && !same) {
       sub = priced.map((item) => `${shortWho(item.label)} ${formatPrice(item.price)}`).join(' · ');
     } else if (view.fromLabel && priced.length <= 1) {
-      sub = event.local ? 'wg Twojego zgłoszenia' : 'cena zależy od płci';
+      sub = 'cena zależy od płci';
     }
     const main =
       view.fromLabel && priced.length <= 1
@@ -631,7 +593,6 @@
   }
 
   function externalCtaLabel(event) {
-    if (event.local) return event.url ? 'Otwórz link' : '';
     if (event.availability === 'soldout') return 'Lista rezerwowa';
     if (event.availability === 'unknown') return 'Sprawdź termin';
     return 'Zapisz się';
@@ -653,7 +614,7 @@
     const cta = externalCtaLabel(event);
     const price = priceRowInfo(event);
     const badge = availabilityBadge(event);
-    const organizer = event.local ? 'Twoje zgłoszenie' : event.organizer || event.sourceName || 'Organizator';
+    const organizer = event.organizer || event.sourceName || 'Organizator';
     const dateInfo = event.date ? dateParts(event.date) : null;
     const isToday = event.date === today;
     const isTomorrow = event.date === addDays(today, 1);
@@ -1043,36 +1004,30 @@
       : null;
   }
 
-  function openOverlay(type, markup, { initialFocus, returnFocus } = {}) {
+  function openOverlay(markup, { initialFocus, returnFocus } = {}) {
     closeOverlay({ restoreFocus: false, silent: true });
-    const root = type === 'drawer' ? $('#drawer-root') : $('#modal-root');
+    const root = $('#drawer-root');
     root.innerHTML = markup;
-    const container = root.firstElementChild?.matches('.drawer, .modal')
-      ? root.firstElementChild
-      : root.querySelector('.drawer, .modal');
-    activeOverlay = { type, root, container, returnFocus: returnFocus || rememberFocus() };
+    const container = root.querySelector('.drawer');
+    activeOverlay = { root, container, returnFocus: returnFocus || rememberFocus() };
     document.body.classList.add('no-scroll');
     window.requestAnimationFrame(() => {
       const target =
         (initialFocus && root.querySelector(initialFocus)) ||
-        root.querySelector('input:not([type="hidden"]), select, textarea, button, a[href]');
+        root.querySelector('button, a[href]');
       if (target) target.focus({ preventScroll: true });
     });
   }
 
   function closeOverlay({ restoreFocus = true, silent = false } = {}) {
     if (!activeOverlay) return;
-    const { root, returnFocus, type } = activeOverlay;
+    const { root, returnFocus } = activeOverlay;
     root.innerHTML = '';
     document.body.classList.remove('no-scroll');
     activeOverlay = null;
-    if (type === 'drawer') {
-      currentDrawerId = null;
-      if (!silent && location.hash.startsWith('#e=')) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-    } else {
-      modalEventId = null;
+    currentDrawerId = null;
+    if (!silent && location.hash.startsWith('#e=')) {
+      history.replaceState(null, '', location.pathname + location.search);
     }
     if (restoreFocus && returnFocus && document.contains(returnFocus)) {
       returnFocus.focus({ preventScroll: true });
@@ -1108,7 +1063,6 @@
     const source = SOURCE_BY_ID[event.sourceId];
     const url = safeUrl(event.url);
     const cta = externalCtaLabel(event);
-    const isLocal = event.local;
     const isSaved = favorites.has(String(event.id));
     const dateKnown = !event.dateTBD && event.date;
     const dateNoteText = event.dateNote || 'termin wkrótce';
@@ -1134,15 +1088,7 @@
     const description = event.description ? `<section class="drawer-section"><h4>Opis organizatora</h4><p>${esc(event.description)}</p></section>` : '';
     const price = priceView(event);
 
-    const sourceBlock = isLocal
-      ? `<div class="drawer-source">
-          <strong>Twoje lokalne wydarzenie.</strong> Zapisane tylko w tej przeglądarce. Ceny i dostępność potwierdź u organizatora.
-          <div class="drawer-source__links">
-            <button type="button" data-action="edit-local" data-id="${esc(event.id)}">Edytuj</button>
-            <button type="button" class="danger-link" data-action="delete-local" data-id="${esc(event.id)}">Usuń</button>
-          </div>
-        </div>`
-      : `<div class="drawer-source">
+    const sourceBlock = `<div class="drawer-source">
           <strong>Źródło: ${esc(source?.name || event.sourceName || 'organizator')}.</strong> Dane pobrane automatycznie. Ceny i dostępność potwierdź przed zapisem.
           <div class="drawer-source__links">
             ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Ogłoszenie w źródle ↗</a>` : ''}
@@ -1162,7 +1108,7 @@
           <h2 class="drawer__title" id="drawer-title">${esc(event.title)}</h2>
           <div class="drawer__org">
             <span class="source-mark source-mark--lg" style="--source-color:${esc(event._sourceColor)}" aria-hidden="true">${esc(event._monogram)}</span>
-            <span>Organizator: <strong>${esc(isLocal ? event.organizer || 'Twoje zgłoszenie' : event.organizer || event.sourceName)}</strong></span>
+            <span>Organizator: <strong>${esc(event.organizer || event.sourceName)}</strong></span>
           </div>
 
           <div class="drawer-deal">
@@ -1214,11 +1160,11 @@
         <div class="drawer__foot">
           ${
             url && cta
-              ? `<a class="btn btn--primary btn--primary-main" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(isLocal ? cta : event.availability === 'available' ? 'Zapisz się u organizatora' : cta)}${ICONS.arrowUpRight}</a>`
+              ? `<a class="btn btn--primary btn--primary-main" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(event.availability === 'available' ? 'Zapisz się u organizatora' : cta)}${ICONS.arrowUpRight}</a>`
               : ''
           }
           ${dateKnown && event.start ? `<button class="btn btn--ghost" type="button" data-action="ics" data-id="${esc(event.id)}">${ICONS.calendar}Do kalendarza</button>` : ''}
-          ${!isLocal ? `<button class="icon-btn" type="button" data-action="copy-link" data-id="${esc(event.id)}" aria-label="Kopiuj link do wydarzenia" title="Kopiuj link">${ICONS.copy}</button>` : ''}
+          <button class="icon-btn" type="button" data-action="copy-link" data-id="${esc(event.id)}" aria-label="Kopiuj link do wydarzenia" title="Kopiuj link">${ICONS.copy}</button>
           <button class="icon-btn${isSaved ? ' is-active' : ''}" type="button" data-action="favorite" data-id="${esc(event.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Usuń z zapisanych' : 'Zapisz wydarzenie'}" title="${isSaved ? 'Usuń z zapisanych' : 'Zapisz na później'}">${ICONS.heart}</button>
         </div>
       </aside>`;
@@ -1228,7 +1174,7 @@
     const event = findEvent(id);
     if (!event) return;
     currentDrawerId = String(event.id);
-    openOverlay('drawer', drawerMarkup(event), {
+    openOverlay(drawerMarkup(event), {
       initialFocus: '.drawer [data-action="close-drawer"]',
       returnFocus: activeOverlay?.returnFocus || rememberFocus(),
     });
@@ -1242,7 +1188,7 @@
     if (hash.startsWith('#e=')) {
       const id = decodeURIComponent(hash.slice(3));
       if (currentDrawerId !== id) openDrawer(id, { fromHash: true });
-    } else if (activeOverlay?.type === 'drawer') {
+    } else if (activeOverlay) {
       closeOverlay({ restoreFocus: false, silent: true });
     }
   }
@@ -1353,290 +1299,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Modal — dodawanie / edycja lokalnych wydarzeń
-     ------------------------------------------------------------------------ */
-
-  function fieldValue(event, key, fallback = '') {
-    const value = event ? event[key] : undefined;
-    return value == null ? fallback : esc(value);
-  }
-
-  function openModal(eventId = null) {
-    const existing = eventId ? localEvents.find((event) => String(event.id) === String(eventId)) : null;
-    modalEventId = existing ? String(existing.id) : null;
-    const today = todayISO();
-    const offers = existing?.offers || [];
-    const existingAvailability = existing?.availability === 'soldout' ? 'soldout' : existing?.availability === 'available' ? 'available' : 'unknown';
-    const type = existing?.categories?.[0] || 'speed';
-
-    const typeOptions = Object.entries(LOCAL_TYPE_LABELS)
-      .map(([value, label]) => `<option value="${value}"${type === value ? ' selected' : ''}>${esc(label)}</option>`)
-      .join('');
-
-    const markup = `
-      <div class="modal-overlay" data-action="close-modal" aria-hidden="true"></div>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal__head">
-          <div>
-            <h2 id="modal-title">${existing ? 'Edytuj wydarzenie' : 'Dodaj wydarzenie'}</h2>
-            <p>Dodaj wydarzenie z Facebooka lub innej strony. Zapisze się tylko w tej przeglądarce.</p>
-          </div>
-          <button class="icon-btn" type="button" data-action="close-modal" aria-label="Zamknij formularz">${ICONS.close}</button>
-        </div>
-        <form id="local-event-form" class="modal__scroll" novalidate>
-          <div class="form-grid">
-            <div class="form-field form-field--full">
-              <label for="lf-title">Nazwa wydarzenia <span class="req">*</span></label>
-              <input id="lf-title" name="title" type="text" maxlength="90" required placeholder="np. Speed Dating 30–40 lat" value="${existing ? fieldValue(existing, 'title') : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-date">Data <span class="req">*</span></label>
-              <input id="lf-date" name="date" type="date" required min="${today}" value="${existing ? fieldValue(existing, 'date') : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-start">Godzina rozpoczęcia <span class="req">*</span></label>
-              <input id="lf-start" name="start" type="time" required value="${existing ? fieldValue(existing, 'start') : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-end">Godzina zakończenia <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-end" name="end" type="time" value="${existing ? fieldValue(existing, 'end') : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-type">Typ wydarzenia</label>
-              <select id="lf-type" name="type">${typeOptions}</select>
-            </div>
-            <div class="form-field form-field--full">
-              <label for="lf-venue">Miejsce / lokal <span class="req">*</span></label>
-              <input id="lf-venue" name="venue" type="text" maxlength="90" required placeholder="np. Klub Alchemia" value="${existing ? fieldValue(existing, 'venue') : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-address">Adres <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-address" name="address" type="text" maxlength="120" placeholder="np. ul. Estery 5, Kraków" value="${existing ? fieldValue(existing, 'address') : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-organizer">Organizator <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-organizer" name="organizer" type="text" maxlength="80" placeholder="np. nazwa z wydarzenia FB" value="${existing ? fieldValue(existing, 'organizer') : ''}" />
-            </div>
-            <div class="form-field form-field--full">
-              <label for="lf-url">Link do wydarzenia lub zapisów <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-url" name="url" type="url" inputmode="url" maxlength="500" placeholder="https://www.facebook.com/events/…" value="${existing ? fieldValue(existing, 'url') : ''}" />
-              <span class="form-hint">Wklej link z Facebooka, strony organizatora lub formularza zapisów.</span>
-            </div>
-            <div class="form-field">
-              <label for="lf-age-min">Wiek od <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-age-min" name="ageMin" type="number" min="18" max="99" step="1" inputmode="numeric" placeholder="np. 25" value="${existing?.ageMin != null ? esc(existing.ageMin) : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-age-max">Wiek do <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-age-max" name="ageMax" type="number" min="18" max="99" step="1" inputmode="numeric" placeholder="np. 39" value="${existing?.ageMax != null ? esc(existing.ageMax) : ''}" />
-              <span class="form-hint">Puste „do” oznacza grupę otwartą, np. 45+.</span>
-            </div>
-            <div class="form-field">
-              <label for="lf-price-from">Cena od (zł) <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-price-from" name="priceFrom" type="number" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="np. 49" value="${existing?.price?.from != null ? esc(existing.price.from) : ''}" />
-            </div>
-            <div class="form-field">
-              <label for="lf-price-to">Cena do (zł) <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <input id="lf-price-to" name="priceTo" type="number" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="np. 69" value="${existing?.price?.to != null && existing.price.to !== existing.price.from ? esc(existing.price.to) : ''}" />
-              <span class="form-hint">Wypełnij, jeśli cena różni się np. dla kobiet i mężczyzn.</span>
-            </div>
-            <div class="form-field form-field--full">
-              <label for="lf-availability">Dostępność w dniu dodania</label>
-              <select id="lf-availability" name="availability">
-                <option value="unknown"${existingAvailability === 'unknown' ? ' selected' : ''}>Nie wiem / sprawdź u organizatora</option>
-                <option value="available"${existingAvailability === 'available' ? ' selected' : ''}>Wolne miejsca</option>
-                <option value="soldout"${existingAvailability === 'soldout' ? ' selected' : ''}>Brak miejsc / lista rezerwowa</option>
-              </select>
-            </div>
-            <div class="form-field form-field--full">
-              <label for="lf-description">Notatka / opis <span style="font-weight:500;color:var(--muted)">(opcjonalnie)</span></label>
-              <textarea id="lf-description" name="description" maxlength="1200" placeholder="Np. szczegóły z posta na FB, informacje o zapisach, z kim warto się kontaktować…">${existing ? esc(existing.description || '') : ''}</textarea>
-            </div>
-          </div>
-          <div class="form-error" id="lf-error" role="alert" hidden></div>
-        </form>
-        <div class="modal__foot">
-          ${existing ? `<button class="btn btn--danger btn--small" type="button" data-action="delete-local" data-id="${esc(existing.id)}">Usuń</button>` : '<span></span>'}
-          <div class="modal__foot-right">
-            <button class="btn btn--ghost" type="button" data-action="close-modal">Anuluj</button>
-            <button class="btn btn--primary" type="submit" form="local-event-form">${existing ? 'Zapisz zmiany' : 'Dodaj wydarzenie'}</button>
-          </div>
-        </div>
-      </div>`;
-    openOverlay('modal', markup, { initialFocus: '#lf-title', returnFocus: activeOverlay?.returnFocus || rememberFocus() });
-  }
-
-  function normalizeUrl(value) {
-    const trimmed = String(value || '').trim();
-    if (!trimmed) return '';
-    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-    try {
-      const parsed = new URL(withProtocol);
-      return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : '';
-    } catch {
-      return '';
-    }
-  }
-
-  function readNumber(formData, key) {
-    const raw = String(formData.get(key) ?? '').trim().replace(',', '.');
-    if (!raw) return null;
-    const value = Number(raw);
-    return Number.isFinite(value) ? value : null;
-  }
-
-  function handleLocalSubmit(form) {
-    const formData = new FormData(form);
-    const errorBox = $('#lf-error');
-    const raw = (key) => String(formData.get(key) ?? '').trim();
-    const fail = (message, fieldId) => {
-      errorBox.hidden = false;
-      errorBox.textContent = message;
-      if (fieldId) {
-        const field = $(`#${fieldId}`);
-        if (field) {
-          field.setAttribute('aria-invalid', 'true');
-          field.focus();
-        }
-      }
-    };
-
-    $$('[aria-invalid="true"]', form).forEach((el) => el.removeAttribute('aria-invalid'));
-    errorBox.hidden = true;
-
-    const title = raw('title');
-    const date = raw('date');
-    const start = raw('start');
-    const end = raw('end');
-    const venue = raw('venue');
-    const type = raw('type') || 'speed';
-
-    if (title.length < 3) return fail('Podaj nazwę wydarzenia (min. 3 znaki).', 'lf-title');
-    if (!date) return fail('Podaj datę wydarzenia.', 'lf-date');
-    if (date < todayISO()) return fail('Data nie może być z przeszłości.', 'lf-date');
-    if (!start) return fail('Podaj godzinę rozpoczęcia.', 'lf-start');
-    if (end && end <= start) return fail('Godzina zakończenia musi być późniejsza niż rozpoczęcia.', 'lf-end');
-    if (venue.length < 2) return fail('Podaj miejsce lub lokal.', 'lf-venue');
-
-    const rawUrl = raw('url');
-    const url = normalizeUrl(rawUrl);
-    if (rawUrl && !url) return fail('Link musi być poprawnym adresem http(s), np. https://www.facebook.com/events/…', 'lf-url');
-
-    const ageMinRaw = readNumber(formData, 'ageMin');
-    const ageMaxRaw = readNumber(formData, 'ageMax');
-    if (ageMinRaw != null && (ageMinRaw < 18 || ageMinRaw > 99)) return fail('Wiek „od” musi mieścić się w przedziale 18–99.', 'lf-age-min');
-    if (ageMaxRaw != null && (ageMaxRaw < 18 || ageMaxRaw > 99)) return fail('Wiek „do” musi mieścić się w przedziale 18–99.', 'lf-age-max');
-    if (ageMinRaw != null && ageMaxRaw != null && ageMaxRaw < ageMinRaw) return fail('Wiek „do” nie może być mniejszy niż wiek „od”.', 'lf-age-max');
-    const ageMin = ageMinRaw != null ? Math.round(ageMinRaw) : null;
-    const ageMax = ageMaxRaw != null ? Math.round(ageMaxRaw) : null;
-
-    let priceFrom = readNumber(formData, 'priceFrom');
-    let priceTo = readNumber(formData, 'priceTo');
-    if (priceFrom != null && priceFrom < 0) return fail('Cena nie może być ujemna.', 'lf-price-from');
-    if (priceTo != null && priceTo < 0) return fail('Cena nie może być ujemna.', 'lf-price-to');
-    if (priceFrom != null && priceTo != null && priceTo < priceFrom) return fail('Cena „do” nie może być mniejsza niż cena „od”.', 'lf-price-to');
-    if (priceFrom == null && priceTo != null) priceFrom = priceTo;
-    if (priceTo == null && priceFrom != null) priceTo = priceFrom;
-
-    const availabilityRaw = raw('availability');
-    const availability = availabilityRaw === 'available' || availabilityRaw === 'soldout' ? availabilityRaw : 'unknown';
-    const offerStatus = availability === 'available' ? 'available' : availability === 'soldout' ? 'waitlist' : 'unknown';
-
-    const existing = modalEventId ? localEvents.find((event) => String(event.id) === String(modalEventId)) : null;
-    const address = raw('address') || 'Kraków';
-    const organizer = raw('organizer') || 'Organizator nieznany';
-    const description = raw('description');
-    const ageLabel = ageMin != null && ageMax != null ? `${ageMin}–${ageMax} lat` : ageMin != null ? `${ageMin}+` : 'bez widełek';
-    const mapQuery = `${venue}, ${address}, Kraków`;
-
-    const event = {
-      id: existing?.id || `local-${Date.now().toString(36)}`,
-      local: true,
-      sourceId: 'local',
-      sourceName: 'Dodane przez Ciebie',
-      organizer,
-      title,
-      url,
-      date,
-      dateNote: null,
-      dateTBD: false,
-      start,
-      end: end || null,
-      endApprox: false,
-      venue,
-      address,
-      mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`,
-      ageMin,
-      ageMax,
-      ageLabel,
-      language: 'pl',
-      categories: [type],
-      badges: ['Dodane przez Ciebie'],
-      offers: [
-        {
-          label: 'Bilety',
-          price: priceFrom,
-          regularPrice: null,
-          status: offerStatus,
-          slots: null,
-        },
-      ],
-      price: { from: priceFrom, to: priceTo, note: null },
-      availability,
-      description,
-      createdAt: existing?.createdAt || new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-
-    if (existing) {
-      localEvents = localEvents.map((item) => (String(item.id) === String(existing.id) ? event : item));
-    } else {
-      localEvents = [...localEvents, event];
-    }
-    if (!saveLocalEvents()) {
-      return fail('Nie udało się zapisać w tej przeglądarce (pamięć może być zablokowana lub pełna). Spróbuj w trybie bez prywatnym.', null);
-    }
-
-    closeOverlay({ restoreFocus: false });
-    // Po dodaniu czyścimy filtry, żeby nowe wydarzenie na pewno było widoczne.
-    state.query = '';
-    state.datePreset = 'all';
-    state.age = null;
-    state.type = 'all';
-    state.sourceId = null;
-    state.availability = 'all';
-    state.onlySaved = false;
-    state.highlightId = event.id;
-    render();
-    showToast(existing ? 'Zapisano zmiany w wydarzeniu' : 'Dodano wydarzenie do Twojej listy');
-    const card = document.querySelector(`.event-card[data-id="${CSS.escape(String(event.id))}"]`);
-    if (card) {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else {
-      $('#wydarzenia').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  function deleteLocalEvent(id, { fromModal = false } = {}) {
-    const event = localEvents.find((item) => String(item.id) === String(id));
-    if (!event) return;
-    const confirmed = window.confirm(`Usunąć „${event.title}” z Twojej lokalnej listy? Tej operacji nie można cofnąć.`);
-    if (!confirmed) return;
-    localEvents = localEvents.filter((item) => String(item.id) !== String(id));
-    favorites.delete(String(id));
-    saveLocalEvents();
-    saveFavorites();
-    if (fromModal) {
-      closeOverlay({ restoreFocus: false });
-    } else {
-      closeOverlay({ restoreFocus: false, silent: true });
-      if (location.hash.startsWith('#e=')) history.replaceState(null, '', location.pathname + location.search);
-    }
-    render();
-    showToast('Usunięto lokalne wydarzenie');
-  }
-
-  /* ------------------------------------------------------------------------
      Zdarzenia
      ------------------------------------------------------------------------ */
 
@@ -1704,10 +1366,7 @@
       if (actionEl) {
         const action = actionEl.dataset.action;
         const id = actionEl.dataset.id;
-        if (action === 'add-event') {
-          event.preventDefault();
-          openModal();
-        } else if (action === 'open') {
+        if (action === 'open') {
           openDrawer(id);
         } else if (action === 'favorite') {
           event.preventDefault();
@@ -1715,20 +1374,12 @@
           toggleFavorite(id);
         } else if (action === 'close-drawer') {
           closeOverlay();
-        } else if (action === 'close-modal') {
-          closeOverlay();
         } else if (action === 'filter-source') {
           applySourceFilter(actionEl.dataset.source);
         } else if (action === 'reset-filters') {
           resetFilters();
         } else if (action === 'clear-filter') {
           clearFilter(actionEl.dataset.clear);
-        } else if (action === 'edit-local') {
-          closeOverlay({ restoreFocus: false, silent: true });
-          if (location.hash.startsWith('#e=')) history.replaceState(null, '', location.pathname + location.search);
-          openModal(id);
-        } else if (action === 'delete-local') {
-          deleteLocalEvent(id, { fromModal: Boolean(actionEl.closest('.modal')) });
         } else if (action === 'ics') {
           downloadICS(id);
         } else if (action === 'copy-link') {
@@ -1740,14 +1391,6 @@
       if (target.closest('a, button, input, select, textarea, label')) return;
       const card = target.closest('.event-card');
       if (card && card.dataset.id) openDrawer(card.dataset.id);
-    });
-
-    // Formularz lokalnego wydarzenia.
-    document.addEventListener('submit', (event) => {
-      if (event.target && event.target.id === 'local-event-form') {
-        event.preventDefault();
-        handleLocalSubmit(event.target);
-      }
     });
 
     // Klawiatura: Escape, Tab w overlayu, „/” w szukajce.

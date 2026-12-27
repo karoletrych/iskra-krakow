@@ -8,13 +8,12 @@ Strona jest w 100% statyczna (HTML + CSS + waniliowy JS), bez frameworka i bez b
 
 ## Co potrafi
 
-- **Filtry**: szukajka, termin (dziś / 7 dni / 30 dni / miesiąc), wiek, typ wydarzenia, **dostępność z podziałem na płeć** (wszystkie / wolne dla kobiet / wolne dla mężczyzn), tylko zapisane, źródło, sortowanie (najbliższe / najtaniej / najwięcej miejsc).
+- **Filtry bez dropdownów**: szukajka, segmenty terminu (wszystkie / dziś / 7 dni / 30 dni), pole „Mój wiek”, segmenty **wolnych miejsc z podziałem na płeć** (wszystkie / kobiety / mężczyźni), zakładki rodzaju wydarzenia, tylko zapisane i filtrowanie po źródle. Domyślne sortowanie: najbliższe terminy.
 - **Ceny i dostępność na karcie**: cena główna + rozbicie K/M, plakietka dostępności + podsumowanie typu „K: 4 wolne · M: lista rezerwowa”. Przy włączonym filtrze płci plakietka zmienia się na „Wolne dla kobiet” / „Wolne dla mężczyzn”, a wydarzenia bez miejsc dla wybranej płci znikają z listy (np. Speed-Dates ma listę rezerwową dla mężczyzn, a Svatka Slow Dating tylko dla kobiet).
 - **Szczegóły w panelu bocznym**: pełny opis, adres i link do mapy, rozbicie cen i dostępności, data sprawdzenia, link do źródła i Facebooka organizatora.
 - **Ulubione** zapisane w `localStorage`.
 - **Eksport do kalendarza** (`.ics`) i kopiowanie linku do wydarzenia (deep link `#e=...`).
-- **Dodawanie wydarzeń z Facebooka** — lokalnie, w przeglądarce (`localStorage`), z ceną, wiekiem i dostępnością. Można je edytować i usuwać.
-- **Źródła**: karty organizatorów z licznikiem terminów, linkami do strony/FB i przyciskiem filtrowania; osobny link do dodawania znalezisk z Facebooka.
+- **Źródła**: karty organizatorów z licznikiem terminów, linkami do strony/FB i przyciskiem filtrowania.
 - **Automatyczna aktualizacja** dwa razy dziennie przez GitHub Actions (`.github/workflows/update.yml`).
 
 ## Źródła (stan na 27.12.2026)
@@ -30,9 +29,9 @@ Strona jest w 100% statyczna (HTML + CSS + waniliowy JS), bez frameworka i bez b
 | PicMe | Strefy Spotkań: grupy wiekowe, wstęp wolny, status „zbierają chętnych”, wstępny termin | <https://picme.pl/wydarzenia/> |
 | Katolickie Warsztaty Taneczne | Katolickie szybkie randki: grupy wiekowe, cena | <https://katolickiewarsztatytaneczne.pl/wydarzenie/krakow-31-01-2027-katolickie-randki/> |
 
-Facebook nie jest scrapowany automatycznie (wydarzenia z FB prowadzą zwykle do tych samych stron zapisów i wymagają logowania). Karty źródeł linkują do profili FB organizatorów, a wydarzenia znalezione tylko na FB można dopisać lokalnie.
+Facebook nie jest scrapowany automatycznie (wydarzenia z FB prowadzą zwykle do tych samych stron zapisów i wymagają logowania). Karty źródeł linkują do profili FB organizatorów, a dane do cen i dostępności pochodzą ze stron zapisów.
 
-**PicMe** to Strefy Spotkań (masowe spotkania na żywo z aplikacją w tle), a nie klasyczny speed dating — dlatego ma własny typ „Strefa spotkań”. Krakowskie edycje w chwili pisania są na etapie „zbierają chętnych”: nie mają potwierdzonej daty ani miejsca, więc trafiają do sekcji „Jeszcze bez dokładnej daty” (z informacją o wstępnym terminie 14 stycznia 2027 i ceną „Wstęp wolny”). Adapter czyta publiczną funkcję RPC `event_public_list` z frontendu PicMe (publiczny klucz anon).
+**PicMe** to Strefy Spotkań (masowe spotkania na żywo z aplikacją w tle), a nie klasyczny speed dating — dlatego ma własny typ „Strefa spotkań”. Krakowskie edycje w chwili pisania są na etapie „zbierają chętnych”: nie mają potwierdzonej daty ani miejsca, więc trafiają do sekcji „Bez potwierdzonej daty” (z informacją o wstępnym terminie 14 stycznia 2027 i ceną „Wstęp wolny”). Adapter czyta publiczną funkcję RPC `event_public_list` z frontendu PicMe (publiczny klucz anon).
 
 ## Uruchomienie lokalne
 
@@ -87,9 +86,9 @@ scripts/
 
 ## Jak działa strona
 
-- `index.html` — szkielet strony (intro ze statystykami, filtry, lista pogrupowana miesięcznie, źródła, stopka, kontenery panelu i modala).
+- `index.html` — szkielet strony (intro ze statystykami, filtry, lista pogrupowana miesięcznie, źródła, stopka, kontener panelu szczegółów).
 - `styles.css` — cały design (zmienne kolorów, layout, komponenty, responsywność, reduced motion).
-- `app.js` — stan filtrów, render listy pogrupowanej po dniach, panel szczegółów, formularz lokalnych wydarzeń, ulubione, `.ics`, deep linki.
+- `app.js` — stan filtrów, render listy pogrupowanej po miesiącach, panel szczegółów, ulubione, `.ics`, deep linki.
 - `data/events.js`, `data/events.json` — generowane dane.
 
 ### Model wydarzenia (skrót)
@@ -134,7 +133,7 @@ Aktualizacje z GitHub Actions commitują tylko `data/events.json` i `data/events
 - Iskra nie sprzedaje biletów i nie jest organizatorem wydarzeń. Ceny, terminy i wolne miejsca mogą się zmienić — zawsze potwierdzaj je u organizatora.
 - Nie wszystkie źródła podają liczbę wolnych miejsc. Wtedy na karcie widnieje „wolne” (jeśli serwis mówi, że są miejsca) albo „sprawdź miejsca” (gdy nie udostępnia stanu).
 - Czas trwania wydarzeń MiniRandki jest orientacyjny (ok. 2 h) — wynika z opisów imprez; inne źródła podają godziny zakończenia wprost.
-- Facebook bywa niespójny (posty bywają starsze niż strona organizatora), dlatego źródłem prawdy są strony zapisów. Lokalne wydarzenia z FB są zapisane tylko w Twojej przeglądarce.
+- Facebook bywa niespójny (posty bywają starsze niż strona organizatora), dlatego źródłem prawdy są strony zapisów. Strona nie umożliwia ręcznego dodawania wydarzeń — lista pochodzi wyłącznie z automatycznej aktualizacji.
 - Scrapery czytają publicznie dostępne strony w normalnym tempie (kilkadziesiąt requestów na przebieg, 2× dziennie). Jeśli organizator zmieni układ strony, adapter może wymagać drobnej poprawki — dlatego `update.mjs` ma fallback na poprzednie dane, a `check.mjs` waliduje wynik.
 
 ## Licencja
