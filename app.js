@@ -842,7 +842,7 @@
       const [year, month] = state.datePreset.slice(6).split('-');
       list.push({ key: 'datePreset', label: `Kiedy: ${MONTHS_NOM[Number(month) - 1]} ${year}` });
     }
-    if (state.age != null) list.push({ key: 'age', label: `Wiek: ${state.age}${state.age === 65 ? '+' : ' lat'}` });
+    if (state.age != null) list.push({ key: 'age', label: `Wiek: ${state.age} lat` });
     if (state.type !== 'all') {
       list.push({ key: 'type', label: `Typ: ${TYPE_FILTERS.find((item) => item.id === state.type)?.label || state.type}` });
     }
@@ -896,44 +896,22 @@
 
   function syncControls() {
     const search = $('#search-input');
-    const date = $('#date-filter');
     const age = $('#age-filter');
-    const sort = $('#sort-filter');
-    const availability = $('#availability-filter');
     if (search && search.value !== state.query) search.value = state.query;
-    if (date && date.value !== state.datePreset) date.value = state.datePreset;
-    if (age) age.value = state.age == null ? '' : String(state.age);
-    if (sort) sort.value = state.sort;
-    if (availability) {
-      availability.value = state.availability;
-      availability.classList.toggle('is-active', state.availability !== 'all');
+    if (age && document.activeElement !== age) {
+      const wanted = state.age == null ? '' : String(state.age);
+      if (age.value !== wanted) age.value = wanted;
     }
+    $$('#date-presets [data-date-preset]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.datePreset === state.datePreset));
+    });
+    $$('#availability-presets [data-availability]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.availability === state.availability));
+    });
     const saved = $('#saved-toggle');
     if (saved) saved.setAttribute('aria-pressed', String(state.onlySaved));
     const savedCount = $('#saved-count');
     if (savedCount) savedCount.textContent = String(favorites.size);
-  }
-
-  function buildFilterOptions() {
-    // Miesiące obecne w danych (np. „Styczeń 2027”).
-    const months = [...new Set((DATA.events || []).filter((e) => e.date && !e.dateTBD).map((e) => e.date.slice(0, 7)))]
-      .sort()
-      .map((ym) => {
-        const [year, month] = ym.split('-');
-        return `<option value="month:${ym}">${MONTHS_NOM[Number(month) - 1]} ${year}</option>`;
-      })
-      .join('');
-    $('#date-filter').innerHTML = `
-      <option value="all">Wszystkie terminy</option>
-      <option value="today">Dziś</option>
-      <option value="7d">Najbliższe 7 dni</option>
-      <option value="30d">Najbliższe 30 dni</option>
-      ${months}`;
-
-    const ages = Array.from({ length: 48 }, (_, index) => 18 + index)
-      .map((ageValue) => `<option value="${ageValue}">${ageValue}${ageValue === 65 ? '+' : ''}${ageValue === 65 ? '' : ' lat'}</option>`)
-      .join('');
-    $('#age-filter').innerHTML = `<option value="">Dowolny wiek</option>${ages}`;
   }
 
   function updateIntro(all, today) {
@@ -1674,22 +1652,36 @@
       }, 90);
     });
 
-    $('#date-filter').addEventListener('change', (event) => {
-      state.datePreset = event.target.value;
+    $('#date-presets').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-date-preset]');
+      if (!button) return;
+      state.datePreset = button.dataset.datePreset;
       render();
     });
-    $('#age-filter').addEventListener('change', (event) => {
-      state.age = event.target.value ? Number(event.target.value) : null;
+
+    $('#availability-presets').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-availability]');
+      if (!button) return;
+      state.availability = button.dataset.availability;
       render();
     });
-    $('#sort-filter').addEventListener('change', (event) => {
-      state.sort = event.target.value;
+
+    const ageInput = $('#age-filter');
+    ageInput.addEventListener('input', (event) => {
+      const digits = event.target.value.replace(/\D/g, '').slice(0, 2);
+      if (event.target.value !== digits) event.target.value = digits;
+      const value = digits ? Number(digits) : null;
+      state.age = value != null && value > 0 ? value : null;
       render();
     });
-    $('#availability-filter').addEventListener('change', (event) => {
-      state.availability = event.target.value;
-      render();
+    ageInput.addEventListener('blur', () => {
+      if (state.age != null && state.age < 18) {
+        state.age = null;
+        ageInput.value = '';
+        render();
+      }
     });
+
     $('#saved-toggle').addEventListener('click', () => {
       state.onlySaved = !state.onlySaved;
       render();
@@ -1802,7 +1794,6 @@
       if (count) count.textContent = 'Brak danych — uruchom „npm run update”, żeby pobrać wydarzenia.';
       return;
     }
-    buildFilterOptions();
     bindEvents();
     render();
     syncHash();

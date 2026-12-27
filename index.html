@@ -78,20 +78,11 @@
                 <input id="search-input" type="search" placeholder="Szukaj: nazwa, lokal, organizator…" autocomplete="off" spellcheck="false" />
               </label>
 
-              <select id="date-filter" class="filter-select" aria-label="Kiedy"></select>
-              <select id="age-filter" class="filter-select" aria-label="Mój wiek"></select>
-
-              <select id="availability-filter" class="filter-select filter-select--availability" aria-label="Dostępność miejsc">
-                <option value="all">Miejsca: wszystkie</option>
-                <option value="women">Miejsca: kobiety</option>
-                <option value="men">Miejsca: mężczyźni</option>
-              </select>
-
-              <select id="sort-filter" class="filter-select" aria-label="Sortuj">
-                <option value="soon">Najbliższe</option>
-                <option value="cheap">Najtańsze</option>
-                <option value="slots">Najwięcej miejsc</option>
-              </select>
+              <label class="age-box" for="age-filter">
+                <span class="age-box__label">Mój wiek</span>
+                <input id="age-filter" type="number" min="18" max="99" inputmode="numeric" placeholder="—" autocomplete="off" aria-label="Mój wiek" />
+                <span class="age-box__suffix">lat</span>
+              </label>
 
               <button class="toggle-btn" id="saved-toggle" type="button" aria-pressed="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg>
@@ -100,7 +91,32 @@
               </button>
             </div>
 
-            <div class="type-tabs" id="type-chips" role="group" aria-label="Rodzaj wydarzenia"></div>
+            <div class="filters__groups">
+              <div class="filter-group">
+                <span class="filter-group__label">Kiedy</span>
+                <div class="segmented" id="date-presets" role="group" aria-label="Kiedy">
+                  <button type="button" data-date-preset="all" aria-pressed="true">Wszystkie</button>
+                  <button type="button" data-date-preset="today" aria-pressed="false">Dziś</button>
+                  <button type="button" data-date-preset="7d" aria-pressed="false">7 dni</button>
+                  <button type="button" data-date-preset="30d" aria-pressed="false">30 dni</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-group__label">Wolne miejsca</span>
+                <div class="segmented segmented--availability" id="availability-presets" role="group" aria-label="Wolne miejsca">
+                  <button type="button" data-availability="all" aria-pressed="true">Wszystkie</button>
+                  <button type="button" data-availability="women" aria-pressed="false">Kobiety</button>
+                  <button type="button" data-availability="men" aria-pressed="false">Mężczyźni</button>
+                </div>
+              </div>
+
+              <div class="filter-group filter-group--type">
+                <span class="filter-group__label">Rodzaj</span>
+                <div class="type-tabs" id="type-chips" role="group" aria-label="Rodzaj wydarzenia"></div>
+              </div>
+            </div>
+
             <div class="filters__active" id="active-filters" hidden></div>
           </div>
 
