@@ -30,7 +30,7 @@ jobs:
       - name: Zainstaluj zależności
         run: npm ci
 
-      - name: Pobierz wydarzenia z 7 źródeł
+      - name: Pobierz wydarzenia z 8 źródeł
         run: npm run update
 
       - name: Sprawdź dane

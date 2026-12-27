@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Agregator Iskra Kraków – pobiera wydarzenia z 7 źródeł i zapisuje
+ * Agregator Iskra Kraków – pobiera wydarzenia z 8 źródeł i zapisuje
  * data/events.json oraz data/events.js (który ładuje strona).
  *
  * Użycie:
@@ -19,6 +19,7 @@ import { fetchSvatka } from './adapters/svatka.mjs';
 import { fetchDateMe } from './adapters/dateme.mjs';
 import { fetchFantastic } from './adapters/fantastic.mjs';
 import { fetchEuphire } from './adapters/euphire.mjs';
+import { fetchPicme } from './adapters/picme.mjs';
 import { fetchKatolickie } from './adapters/katolickie.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,7 @@ const ADAPTERS = {
   dateme: fetchDateMe,
   fantastic: fetchFantastic,
   euphire: fetchEuphire,
+  picme: fetchPicme,
   katolickie: fetchKatolickie,
 };
 

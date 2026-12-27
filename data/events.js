@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2026-12-27T16:41:22.512Z",
+  "generatedAt": "2026-12-27T16:47:43.362Z",
   "city": "Kraków",
   "sources": [
     {
@@ -64,6 +64,16 @@ window.ISKRA_DATA = {
       "blurb": "Slow Dating Experience: pięciogodzinne, uważne spotkanie dla singli prowadzone przez psychologa i terapeutkę pracy z ciałem."
     },
     {
+      "id": "picme",
+      "name": "PicMe",
+      "shortName": "PicMe",
+      "url": "https://picme.pl/wydarzenia/",
+      "facebook": "https://www.facebook.com/picme.pl",
+      "color": "#E4581C",
+      "monogram": "PM",
+      "blurb": "Strefy Spotkań PicMe: masowe spotkania na żywo z aplikacją w tle. W Krakowie edycje specjalne dla grup 21–35 i 31–45 lat — wstęp wolny, zapisy w aplikacji."
+    },
+    {
       "id": "katolickie",
       "name": "Katolickie Warsztaty Taneczne",
       "shortName": "Katolickie",
@@ -84,6 +94,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/szybkie-randki-03-kr/?event_date=2026-12-27",
       "date": "2026-12-27",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:30",
       "end": "21:30",
@@ -121,6 +132,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "soldout",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 20–29 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -133,6 +145,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-20-kr/?event_date=2026-12-29",
       "date": "2026-12-29",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -174,6 +187,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "English Speed Dating in Kraków for singles aged 32–44. You will meet around a dozen new people in short 5–7 minute conversations; if the spark is mutual, you get each other's contact details. The event is conducted in English.",
       "sourceCheckedAt": null
     },
@@ -186,6 +200,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/szybkie-randki-19-kr/?event_date=2026-12-29",
       "date": "2026-12-29",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -224,6 +239,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 45+ lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -236,6 +252,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-18-kr/?event_date=2027-01-02",
       "date": "2027-01-02",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "17:00",
       "end": "19:00",
@@ -274,6 +291,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 37–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -286,6 +304,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-05-kr/?event_date=2027-01-03",
       "date": "2027-01-03",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -324,6 +343,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 25–37 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -336,6 +356,7 @@ window.ISKRA_DATA = {
       "url": "https://date-me.pl/event/impreza-krakow-18.12.2026",
       "date": "2027-01-06",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:30",
       "end": null,
@@ -375,6 +396,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Po raz kolejny spotykamy się na wyjątkowej Imprezie Singli by DateMe! Czeka na Was prywatna, wydzielona przestrzeń i duża sala tylko dla uczestników wydarzenia. Przygotowaliśmy wieczór tak, żeby poznawanie nowych osób było jak najbardziej naturalne i bez niezręcznego „od czego zacząć?”. W programie: nastrojowa muzyka cały wieczór, singlowe bingo, które pomoże przełamać pierwsze lody i łatwiej rozpocząć rozmowę, prywatna przestrzeń tylko dla uczestników DateMe welcome drink +PRYWATNA LEKCJA TAŃCA Wydarzenie w tym kultowym miejscu - połączenie imprezy, tańca i integracji dla singli, którzy chcą poznać kogoś na żywo, bez presji klasycznych speed datingów.",
       "sourceCheckedAt": null
     },
@@ -387,6 +409,7 @@ window.ISKRA_DATA = {
       "url": "https://date-me.pl/event/speed-dating-krakow-07.01.2027",
       "date": "2027-01-07",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:30",
       "end": null,
@@ -424,6 +447,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Chcesz poznać kogoś nowego bez długiego pisania i zbędnej presji? Speed dating to krótkie rozmowy jeden na jeden, podczas których szybko sprawdzisz, czy między Wami jest chemia. Jeśli oboje chcecie kontynuować znajomość – resztą zajmiemy się my! Nie czekaj na przypadek — zapisz się już dziś i daj sobie szansę na nowe znajomości!",
       "sourceCheckedAt": null
     },
@@ -436,6 +460,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-01-kr/?event_date=2027-01-09",
       "date": "2027-01-09",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -474,6 +499,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 20–29 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -486,6 +512,7 @@ window.ISKRA_DATA = {
       "url": "https://randki.fantastic.com.pl/speed-dating-krakow/",
       "date": "2027-01-09",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:30",
       "end": null,
@@ -525,6 +552,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "unknown",
+      "availabilityLabel": null,
       "description": "Szybkie randki w klubie Prominent, po których zaczyna się część imprezowa. Rozmowy trwają ok. 5–7 minut, a następnego dnia organizatorzy przekazują kontakty do osób, które zaznaczyły się wzajemnie. Zapisy przez formularz lub telefonicznie: 668 122 170 / 505 692 425.",
       "sourceCheckedAt": null
     },
@@ -537,6 +565,7 @@ window.ISKRA_DATA = {
       "url": "https://randki.fantastic.com.pl/speed-dating-krakow/",
       "date": "2027-01-10",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "16:30",
       "end": null,
@@ -576,6 +605,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "unknown",
+      "availabilityLabel": null,
       "description": "Szybkie randki w klubie Prominent, po których zaczyna się część imprezowa. Rozmowy trwają ok. 5–7 minut, a następnego dnia organizatorzy przekazują kontakty do osób, które zaznaczyły się wzajemnie. Zapisy przez formularz lub telefonicznie: 668 122 170 / 505 692 425.",
       "sourceCheckedAt": null
     },
@@ -588,6 +618,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-04-kr/?event_date=2027-01-10",
       "date": "2027-01-10",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -626,6 +657,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 30–42 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -638,6 +670,7 @@ window.ISKRA_DATA = {
       "url": "https://svatka.pl/zapisy/krakow/",
       "date": "2027-01-11",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "19:30",
@@ -679,6 +712,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki dla katolików Poznaj osoby z wartościami, porozmawiaj, zobacz, co się wydarzy! Masz dość powierzchownych rozmów i przelotnych znajomości? Chcesz spotkać ludzi, którzy – tak jak Ty – szukają czegoś prawdziwego i wartościowego? Dołącz do chrześcijańskich szybkich randek – wydarzenia stworzonego z myślą o singlach, którzy cenią szczerość, szacunek i dobre relacje… Spotkania Chrześcijańskich Singli to świetna okazja do poznania nowych osób o zbliżonych poglądach na życie, wiarę i wartości. Jeżeli jesteś zdania, że to właśnie wspólne wartości są tym, co pozwalają najlepiej scementować relacje między ludźmi to zapraszamy Cię na CHRZEŚCIJAŃSKI SPEED DATING w KRAKOWIE. Przyjdź do Nas z NADZIEJĄ na poznanie nowych ludzi Czym jest speed dating/szybkie randki ze SVATKA.pl? To rozmowa, podczas której można się uśmiechać, zagadywać, żartować, śmiać, pytać, flirtować, dyskutować – wszystko, byleby dowiedzieć się jak najwięcej o naszym rozmówcy. Każda rozmowa trwa od 5 do 7 minut. A gdy już porozmawiamy ze wszystkimi uczestnikami, zaznaczamy na formularzu, kto nas najbardziej rozbawił oraz z kim znaleźliśmy wspólny język. Jeżeli ta osoba również Cię zaznaczy, dostajecie do siebie namiary. W ostatnim tygodniu cena wejściówki wynosić będzie 49 zł!!!",
       "sourceCheckedAt": null
     },
@@ -691,6 +725,7 @@ window.ISKRA_DATA = {
       "url": "https://svatka.pl/zapisy/krakow/",
       "date": "2027-01-11",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:30",
       "end": "21:00",
@@ -731,6 +766,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Czujesz, że 5 minut na tradycyjnym speed datingu to za mało, żeby naprawdę kogoś poznać? W 10 minut poruszycie więcej tematów.. Zapraszamy na Slow Dating – wydarzenie stworzone dla singli w wieku 32-45 lat, którzy zamiast pośpiechu wolą autentyczny kontakt, dłuższą rozmowę i dobrą atmosferę. Tutaj nie odliczamy sekund ze stoperem w ręku. Dajemy Wam przestrzeń i czas, by spokojnie usiąść, napić się czegoś dobrego i sprawdzić, czy nadajecie na tych samych falach. Dlaczego warto wybrać Slow Dating? Więcej czasu na rozmowę: Zapomnij o ekspresowych randkach. Każde spotkanie trwa dłużej, dzięki czemu możecie swobodnie porozmawiać o tym, co naprawdę ważne. Mniej stresu, więcej luzu: Kameralna atmosfera, brak presji czasu i naturalny vibe klimatycznego lokalu sprawiają, że randkowanie staje się czystą przyjemnością. Spotkasz ludzi na podobnym etapie życia – stabilnych zawodowo, wiedzących, czego chcą, ale wciąż szukających w relacjach luzu, pasji i chemii.",
       "sourceCheckedAt": null
     },
@@ -743,6 +779,7 @@ window.ISKRA_DATA = {
       "url": "https://speed-dates.pl/randka/%E2%AD%90speed-dating-w-krakowie-grupa-27-38-lat-12-01-2027/",
       "date": "2027-01-12",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:30",
       "end": "21:00",
@@ -780,6 +817,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Speed dating dla grupy 27-38 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór.",
       "sourceCheckedAt": null
     },
@@ -792,6 +830,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-13-kr/?event_date=2027-01-13",
       "date": "2027-01-13",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -833,6 +872,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "English Speed Dating in Kraków for singles aged 32–44. You will meet around a dozen new people in short 5–7 minute conversations; if the spark is mutual, you get each other's contact details. The event is conducted in English.",
       "sourceCheckedAt": null
     },
@@ -845,6 +885,7 @@ window.ISKRA_DATA = {
       "url": "https://date-me.pl/event/queer-dating-podamy-wkrotce-22.10.2026",
       "date": "2027-01-13",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "20:00",
       "end": null,
@@ -878,6 +919,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Queer Dating to otwarte, inkluzywne i queer-friendly wydarzenie! Przeznaczone wyłącznie dla osób LGBTQ+ Jeśli chcesz spędzić wyjątkowy wieczór, spotkać autentycznych ludzi i po prostu być sobą to miejsce jest dla Ciebie.To jedyna przestrzeń, która łączy w sobie otwartość i randkowanie. Na podstawie Waszych wyborów robiony jest później matchmaking",
       "sourceCheckedAt": null
     },
@@ -890,6 +932,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/szybkie-randki-08-kr/?event_date=2027-01-14",
       "date": "2027-01-14",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -928,6 +971,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 45+ lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -940,6 +984,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-09-kr/?event_date=2027-01-16",
       "date": "2027-01-16",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "17:00",
       "end": "19:00",
@@ -978,6 +1023,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 36–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -990,6 +1036,7 @@ window.ISKRA_DATA = {
       "url": "https://date-me.pl/event/sport-dating-krakow-12.12.2026",
       "date": "2027-01-16",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": null,
@@ -1031,6 +1078,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "DateMe + tenis Zapraszamy na wyjątkowe wydarzenie łączące tenis i dobrą atmosferę. 16 stycznia o godzinie 18:00 spotykamy się na kortach Woli Sodowej, gdzie korty będą zarezerwowane dla nas na wyłączność. Wydarzenie skierowane jest do wszystkich singli - zarówno tych, którzy już grają w tenisa, jak i tych, którzy nigdy wcześniej nie mieli rakiety w ręku. Jeśli dopiero zaczynasz, spokojnie - wszystkiego Cię nauczymy w przyjaznej i luźnej atmosferze. Zabierz ze sobą sportowy strój i wyśmienity nastrój. W planie: – wprowadzenie i krótki trening dla początkujących (sprzęt na miejscu w cenie biletu) – wspólna gra w formule naprzemiennych meczów – na zakończenie speed dating Wydarzenie realizowane we współpracy z Więcek Academy Liczba miejsc jest ograniczona – dołącz i weź udział w tej wyjątkowej inicjatywie!",
       "sourceCheckedAt": null
     },
@@ -1043,6 +1091,7 @@ window.ISKRA_DATA = {
       "url": "https://speed-dates.pl/randka/%E2%9D%A4%EF%B8%8Fmega-speed-dating-w-krakowie-szybkie-randki-na-50-osob-lub-wiecej-grupa-32-45-lat-17-01-2027/",
       "date": "2027-01-17",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "16:30",
       "end": "18:00",
@@ -1083,6 +1132,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Speed dating dla grupy 32-45 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór. To duża edycja: na parkiecie jest 50 osób lub więcej, więc rozmów jest naprawdę sporo.",
       "sourceCheckedAt": null
     },
@@ -1095,6 +1145,7 @@ window.ISKRA_DATA = {
       "url": "https://euphire.pl/slow-dating",
       "date": "2027-01-17",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "17:30",
       "end": "22:30",
@@ -1135,6 +1186,7 @@ window.ISKRA_DATA = {
         "note": "Cena early bird obowiązuje do 4 stycznia. Od 5 stycznia bilet kosztuje 319 zł."
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Slow Dating w Krakowie - 5-godzinne uważne spotkania dla singli w BlissHouse. Alternatywa dla speed datingu i aplikacji randkowych: prowadzone ćwiczenia, moderowane rozmowy w parach i gra psychologiczna „Labirynt Rozmów”. Prowadzą psycholog Maciej Kołodziejczyk i terapeutka pracy z ciałem Agnieszka Burlińska. W cenie: pięć godzin prowadzonego doświadczenia, kameralna grupa singli w zbliżonym wieku, ćwiczenia i moderowane rozmowy w parach, autorska gra „Labirynt Rozmów” oraz przekąski i napoje w przerwie.",
       "sourceCheckedAt": null
     },
@@ -1147,6 +1199,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-08-kr/?event_date=2027-01-17",
       "date": "2027-01-17",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -1185,6 +1238,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 26–38 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -1197,6 +1251,7 @@ window.ISKRA_DATA = {
       "url": "https://svatka.pl/zapisy/krakow/",
       "date": "2027-01-18",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:30",
       "end": "20:30",
@@ -1235,6 +1290,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "SPEED DATING W KRAKOWIE ZAPRASZAMY NA SZYBKIE RANDKI DLA OSÓB w wieku 28-39 Zapisy na Szybkie randki w KRAKOWIE na stronie https://svatka.pl/zapisz-sie/krakow/ Masz dość nieskończonego scrollowania i pustych rozmów online?Postaw na prawdziwe emocje i spotkania twarzą w twarz! Speed dating to szybki, lekki i pełen energii sposób na poznanie ciekawych osób — bez presji, bez niezręcznej ciszy i bez straty czasu. W kilka minut możesz sprawdzić, czy między Wami zaiskrzy… a potem zdecydować, co dalej. Przyjdź, poznaj, uśmiechnij się i daj się zaskoczyć.Być może właśnie tutaj zacznie się coś wyjątkowego Nie czekaj — Twoje miejsce przy stole już na Ciebie czeka! *Ta grupa wiekowa nie jest dla Ciebie? Masz inny pomysł na dobranie grupy na randki? Napisz do NAS! W OSTATNIM TYGODNIU WEJŚCIÓWKA BĘDZIE WYNOSIĆ: 69 ZŁ",
       "sourceCheckedAt": null
     },
@@ -1247,6 +1303,7 @@ window.ISKRA_DATA = {
       "url": "https://speed-dates.pl/randka/%E2%AD%90krakowski-speed-dating-dla-osob-z-wyzszym-wyksztalceniem-grupa-25-36-lat-19-01-2027/",
       "date": "2027-01-19",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:30",
       "end": "21:00",
@@ -1287,6 +1344,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Speed dating dla grupy 25-36 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór. Spotkanie dedykowane osobom z wyższym wykształceniem.",
       "sourceCheckedAt": null
     },
@@ -1299,6 +1357,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-03-kr/?event_date=2027-01-23",
       "date": "2027-01-23",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "17:30",
       "end": "19:30",
@@ -1337,6 +1396,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 20–29 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -1349,6 +1409,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-14-kr/?event_date=2027-01-23",
       "date": "2027-01-23",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "20:00",
       "end": "22:00",
@@ -1387,6 +1448,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 31–43 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -1399,6 +1461,7 @@ window.ISKRA_DATA = {
       "url": "https://date-me.pl/event/sport-dating-krakow-19.12.2026",
       "date": "2027-01-23",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "20:00",
       "end": null,
@@ -1440,6 +1503,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "DateMe x Atras Squash Club wracamy z kolejną edycją squash datingu, podczas którego poznawanie nowych osób łączymy ze sportem i dobrą atmosferą. Jak wygląda wydarzenie? najpierw wspólna gra w squasha potem czas na rozmowy i część speed datingową a wszystko w luźnej, swobodnej formule Każda zapisana Pani zagra z każdym zapisanym Panem, dzięki czemu będzie okazja poznać wszystkich uczestników jeszcze przed rozmowami. W cenie: rezerwacja kortów do gry wypożyczenie rakiety udział w części datingowej Wystarczy zabrać sportowe ubranie, obuwie i otwartość na nowe znajomości.",
       "sourceCheckedAt": null
     },
@@ -1452,6 +1516,7 @@ window.ISKRA_DATA = {
       "url": "https://speed-dates.pl/randka/%E2%AD%90krakowski-speed-dating-dla-osob-z-wyzszym-wyksztalceniem-grupa-30-43-lata-24-01-2027/",
       "date": "2027-01-24",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "16:30",
       "end": "18:00",
@@ -1492,6 +1557,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Speed dating dla grupy 30-43 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór. Spotkanie dedykowane osobom z wyższym wykształceniem.",
       "sourceCheckedAt": null
     },
@@ -1504,6 +1570,7 @@ window.ISKRA_DATA = {
       "url": "https://svatka.pl/zapisy/krakow/",
       "date": "2027-01-25",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:30",
       "end": "20:00",
@@ -1546,6 +1613,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "PODRÓŻNICZE RANDKI Grupa wiekowa OPEN (zazwyczaj przychodzą osoby w wieku 24-48) Kochani, zapraszamy na kolejne już spotkanie dla miłośników podróży. Uwielbiasz podróże i możesz o nich mówić godzinami? Cieszysz się na samą myśl o nowej przygodzie? Każde pieniądze przeznaczasz na zwiedzanie świata? Jeśli na powyższe pytanie padło chociaż jedno TAK, zapraszamy na randki gdzie spotkasz osoby o podobnych zainteresowaniach. W razie pytań piszcie na: krakow.svatka@gmail.com",
       "sourceCheckedAt": null
     },
@@ -1558,6 +1626,7 @@ window.ISKRA_DATA = {
       "url": "https://speed-dates.pl/randka/%E2%AD%90speed-dating-w-krakowie-grupa-23-30-lat-26-01-2027/",
       "date": "2027-01-26",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:30",
       "end": "21:00",
@@ -1595,6 +1664,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Speed dating dla grupy 23-30 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór.",
       "sourceCheckedAt": null
     },
@@ -1607,6 +1677,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/szybkie-randki-02-kr/?event_date=2027-01-27",
       "date": "2027-01-27",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -1645,6 +1716,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 45+ lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -1657,6 +1729,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-10-kr/?event_date=2027-01-28",
       "date": "2027-01-28",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -1698,6 +1771,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "English Speed Dating in Kraków for singles aged 32–44. You will meet around a dozen new people in short 5–7 minute conversations; if the spark is mutual, you get each other's contact details. The event is conducted in English.",
       "sourceCheckedAt": null
     },
@@ -1710,6 +1784,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-15-kr/?event_date=2027-01-30",
       "date": "2027-01-30",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "17:00",
       "end": "19:00",
@@ -1748,6 +1823,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 37–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -1760,6 +1836,7 @@ window.ISKRA_DATA = {
       "url": "https://katolickiewarsztatytaneczne.pl/wydarzenie/krakow-31-01-2027-katolickie-randki/",
       "date": "2027-01-31",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "13:00",
       "end": "15:00",
@@ -1794,6 +1871,7 @@ window.ISKRA_DATA = {
         "note": "Udział w drugiej grupie wiekowej: +30 zł"
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Katolickie szybkie randki dla kobiet i mężczyzn, którzy szukają trwałej relacji opartej na wspólnych wartościach i wierze. Kilkanaście krótkich, około 5-minutowych rozmów przy stolikach. Cała opłata za udział w krakowskiej edycji zostanie przeznaczona na terapię i rehabilitację dziecka.",
       "sourceCheckedAt": null
     },
@@ -1806,6 +1884,7 @@ window.ISKRA_DATA = {
       "url": "https://katolickiewarsztatytaneczne.pl/wydarzenie/krakow-31-01-2027-katolickie-randki/",
       "date": "2027-01-31",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "15:00",
       "end": "17:00",
@@ -1840,6 +1919,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Katolickie szybkie randki dla kobiet i mężczyzn, którzy szukają trwałej relacji opartej na wspólnych wartościach i wierze. Kilkanaście krótkich, około 5-minutowych rozmów przy stolikach. Cała opłata za udział w krakowskiej edycji zostanie przeznaczona na terapię i rehabilitację dziecka.",
       "sourceCheckedAt": null
     },
@@ -1852,6 +1932,7 @@ window.ISKRA_DATA = {
       "url": "https://speed-dates.pl/randka/%E2%9D%A4%EF%B8%8Fmega-speed-dating-w-krakowie-szybkie-randki-na-50-osob-lub-wiecej-grupa-27-38-lat-31-01-2027/",
       "date": "2027-01-31",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "16:30",
       "end": "18:00",
@@ -1892,6 +1973,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Speed dating dla grupy 27-38 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór. To duża edycja: na parkiecie jest 50 osób lub więcej, więc rozmów jest naprawdę sporo.",
       "sourceCheckedAt": null
     },
@@ -1904,6 +1986,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-16-kr/?event_date=2027-01-31",
       "date": "2027-01-31",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -1942,6 +2025,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 26–38 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -1954,6 +2038,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-06-kr/?event_date=2027-02-06",
       "date": "2027-02-06",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -1992,6 +2077,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 20–29 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -2004,6 +2090,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/szybkie-randki-07-kr/?event_date=2027-02-07",
       "date": "2027-02-07",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -2042,6 +2129,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 30–42 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -2054,6 +2142,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-11-kr/?event_date=2027-02-10",
       "date": "2027-02-10",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -2095,6 +2184,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "English Speed Dating in Kraków for singles aged 32–44. You will meet around a dozen new people in short 5–7 minute conversations; if the spark is mutual, you get each other's contact details. The event is conducted in English.",
       "sourceCheckedAt": null
     },
@@ -2107,6 +2197,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/szybkie-randki-17-kr/?event_date=2027-02-11",
       "date": "2027-02-11",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "19:00",
       "end": "21:00",
@@ -2145,6 +2236,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 45+ lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -2157,6 +2249,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/speed-dating-07-kr/?event_date=2027-02-13",
       "date": "2027-02-13",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "17:00",
       "end": "19:00",
@@ -2195,6 +2288,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 36–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -2207,6 +2301,7 @@ window.ISKRA_DATA = {
       "url": "https://minirandki.pl/event/szybkie-randki-04-kr/?event_date=2027-02-14",
       "date": "2027-02-14",
       "dateNote": null,
+      "preliminaryDate": null,
       "dateTBD": false,
       "start": "18:00",
       "end": "20:00",
@@ -2245,6 +2340,7 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "available",
+      "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 25–37 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
@@ -2257,6 +2353,7 @@ window.ISKRA_DATA = {
       "url": "https://randki.fantastic.com.pl/speed-dating-krakow/",
       "date": null,
       "dateNote": "styczeń 2027",
+      "preliminaryDate": null,
       "dateTBD": true,
       "start": "18:30",
       "end": null,
@@ -2296,7 +2393,104 @@ window.ISKRA_DATA = {
         "note": null
       },
       "availability": "unknown",
+      "availabilityLabel": null,
       "description": "Szybkie randki w klubie Prominent, po których zaczyna się część imprezowa. Rozmowy trwają ok. 5–7 minut, a następnego dnia organizatorzy przekazują kontakty do osób, które zaznaczyły się wzajemnie. Zapisy przez formularz lub telefonicznie: 668 122 170 / 505 692 425.",
+      "sourceCheckedAt": null
+    },
+    {
+      "id": "picme-krakow_young_14_01_27",
+      "sourceId": "picme",
+      "sourceName": "PicMe",
+      "organizer": "PicMe",
+      "title": "PicMe Kraków — Strefa Spotkań 21–35 lat",
+      "url": "https://picme.pl/wydarzenia/?event=krakow_young_14_01_27",
+      "date": null,
+      "dateNote": "nieogłoszony (wstępnie 14 stycznia 2027)",
+      "preliminaryDate": "2027-01-14",
+      "dateTBD": true,
+      "start": null,
+      "end": null,
+      "endApprox": false,
+      "venue": "Lokalizacja podana wkrótce",
+      "address": "Kraków",
+      "mapUrl": null,
+      "ageMin": 21,
+      "ageMax": 35,
+      "ageLabel": "21–35 lat",
+      "language": "pl",
+      "categories": [
+        "social"
+      ],
+      "badges": [
+        "Wstęp wolny",
+        "Zapisy w aplikacji"
+      ],
+      "offers": [
+        {
+          "label": "Wejście",
+          "price": 0,
+          "regularPrice": null,
+          "status": "unknown",
+          "slots": null,
+          "statusLabel": "zapisy w aplikacji PicMe"
+        }
+      ],
+      "price": {
+        "from": 0,
+        "to": 0,
+        "note": null
+      },
+      "availability": "unknown",
+      "availabilityLabel": "Zbierają chętnych",
+      "description": "Już niedługo spotykamy się na kolejnej Strefie Spotkań! To będzie edycja specjalna! Sugerowany wiek uczestników tej Strefy to 21–35 lat. W gronie osób w podobnym wieku łatwiej znaleźć wspólne tematy i złapać kontakt. Dzięki temu w aplikacji umówicie się na więcej spotkań, a na miejscu będziecie mieli jeszcze więcej okazji, żeby się poznać. Wpadaj solo albo ze znajomymi. Więcej informacji niebawem! Do zobaczenia na Strefie! PicMe najpierw zbiera zainteresowanie, a termin i miejsce potwierdza, gdy zbierze się wystarczająco dużo osób. Wstępny termin to 14 stycznia 2027, godz. 17:00–20:00 — jeszcze nieoficjalny. Strefa Spotkań to masowe spotkanie na żywo: przychodzisz w dane miejsce, a aplikacja PicMe pokazuje uczestników w pobliżu i pomaga umówić się na rozmowę. Wstęp jest wolny, a zapisy odbywają się przez aplikację PicMe.",
+      "sourceCheckedAt": null
+    },
+    {
+      "id": "picme-krakow_14_01_27",
+      "sourceId": "picme",
+      "sourceName": "PicMe",
+      "organizer": "PicMe",
+      "title": "PicMe Kraków — Strefa Spotkań 31–45 lat",
+      "url": "https://picme.pl/wydarzenia/?event=krakow_14_01_27",
+      "date": null,
+      "dateNote": "nieogłoszony (wstępnie 14 stycznia 2027)",
+      "preliminaryDate": "2027-01-14",
+      "dateTBD": true,
+      "start": null,
+      "end": null,
+      "endApprox": false,
+      "venue": "Lokalizacja podana wkrótce",
+      "address": "Kraków",
+      "mapUrl": null,
+      "ageMin": 31,
+      "ageMax": 45,
+      "ageLabel": "31–45 lat",
+      "language": "pl",
+      "categories": [
+        "social"
+      ],
+      "badges": [
+        "Wstęp wolny",
+        "Zapisy w aplikacji"
+      ],
+      "offers": [
+        {
+          "label": "Wejście",
+          "price": 0,
+          "regularPrice": null,
+          "status": "unknown",
+          "slots": null,
+          "statusLabel": "zapisy w aplikacji PicMe"
+        }
+      ],
+      "price": {
+        "from": 0,
+        "to": 0,
+        "note": null
+      },
+      "availability": "unknown",
+      "availabilityLabel": "Zbierają chętnych",
+      "description": "Już niedługo spotykamy się na kolejnej Strefie Spotkań! To będzie edycja specjalna! Sugerowany wiek uczestników tej Strefy to 31–45 lat. W gronie osób w podobnym wieku łatwiej znaleźć wspólne tematy i złapać kontakt. Dzięki temu w aplikacji umówicie się na więcej spotkań, a na miejscu będziecie mieli jeszcze więcej okazji, żeby się poznać. Wpadaj solo albo ze znajomymi. Więcej informacji niebawem! Do zobaczenia na Strefie! PicMe najpierw zbiera zainteresowanie, a termin i miejsce potwierdza, gdy zbierze się wystarczająco dużo osób. Wstępny termin to 14 stycznia 2027, godz. 17:00–20:00 — jeszcze nieoficjalny. Strefa Spotkań to masowe spotkanie na żywo: przychodzisz w dane miejsce, a aplikacja PicMe pokazuje uczestników w pobliżu i pomaga umówić się na rozmowę. Wstęp jest wolny, a zapisy odbywają się przez aplikację PicMe.",
       "sourceCheckedAt": null
     }
   ]

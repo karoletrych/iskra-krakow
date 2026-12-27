@@ -69,6 +69,17 @@ export const SOURCES = [
       'Slow Dating Experience: pięciogodzinne, uważne spotkanie dla singli prowadzone przez psychologa i terapeutkę pracy z ciałem.',
   },
   {
+    id: 'picme',
+    name: 'PicMe',
+    shortName: 'PicMe',
+    url: 'https://picme.pl/wydarzenia/',
+    facebook: 'https://www.facebook.com/picme.pl',
+    color: '#E4581C',
+    monogram: 'PM',
+    blurb:
+      'Strefy Spotkań PicMe: masowe spotkania na żywo z aplikacją w tle. W Krakowie edycje specjalne dla grup 21–35 i 31–45 lat — wstęp wolny, zapisy w aplikacji.',
+  },
+  {
     id: 'katolickie',
     name: 'Katolickie Warsztaty Taneczne',
     shortName: 'Katolickie',
@@ -90,6 +101,7 @@ export const CATEGORY_LABELS = {
   queer: 'Queer',
   faith: 'Wiara',
   party: 'Impreza singli',
+  social: 'Strefa spotkań',
   english: 'English',
   education: 'Wyższe wykształcenie',
   mega: 'Mega 50+ osób',

@@ -217,13 +217,17 @@ export function mapUrlFor(query) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export function offer(label, { price = null, regularPrice = null, status = 'unknown', slots = null } = {}) {
+export function offer(
+  label,
+  { price = null, regularPrice = null, status = 'unknown', slots = null, statusLabel = null } = {},
+) {
   return {
     label,
     price: price ?? null,
     regularPrice: regularPrice && price != null && regularPrice > price ? regularPrice : null,
     status,
     slots: slots == null ? null : Math.max(0, Number(slots)),
+    ...(statusLabel ? { statusLabel } : {}),
   };
 }
 
@@ -262,6 +266,7 @@ export function finalizeEvent(event) {
     url: event.url,
     date: event.date || null,
     dateNote: event.dateNote || null,
+    preliminaryDate: event.preliminaryDate || null,
     dateTBD: Boolean(event.dateTBD || !event.date),
     start: event.start || null,
     end: event.end || null,
@@ -282,6 +287,7 @@ export function finalizeEvent(event) {
       note: event.priceNote ?? event.price?.note ?? null,
     },
     availability: availabilityFrom(offers.map((o) => o.status)),
+    availabilityLabel: event.availabilityLabel || null,
     description: stripEmoji(clean(event.description || '')),
     sourceCheckedAt: event.sourceCheckedAt || null,
   };

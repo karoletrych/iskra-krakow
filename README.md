@@ -1,6 +1,6 @@
 # Iskra Kraków
 
-Agregator speed datingów, slow datingów i randek tematycznych w Krakowie. Łączy oferty z 7 stron organizatorów w jeden czytelny kalendarz, w którym od razu widać **cenę** (także osobno dla kobiet i mężczyzn) oraz **wolne miejsca**.
+Agregator speed datingów, slow datingów i randek tematycznych w Krakowie. Łączy oferty z 8 stron organizatorów w jeden czytelny kalendarz, w którym od razu widać **cenę** (także osobno dla kobiet i mężczyzn) oraz **wolne miejsca**.
 
 **Live:** <https://karoletrych.github.io/iskra-krakow/>
 
@@ -27,9 +27,12 @@ Strona jest w 100% statyczna (HTML + CSS + waniliowy JS), bez frameworka i bez b
 | DateMe | terminy, ceny K/M lub jednolite, liczby biletów, wiek, adres | <https://date-me.pl/events> |
 | Randki Fantastic | terminy, ceny z formularzy, wiek | <https://randki.fantastic.com.pl/speed-dating-krakow/> |
 | EUPHIRE | Slow Dating: termin, cena, dostępność pul K/M | <https://euphire.pl/slow-dating> |
+| PicMe | Strefy Spotkań: grupy wiekowe, wstęp wolny, status „zbierają chętnych”, wstępny termin | <https://picme.pl/wydarzenia/> |
 | Katolickie Warsztaty Taneczne | Katolickie szybkie randki: grupy wiekowe, cena | <https://katolickiewarsztatytaneczne.pl/wydarzenie/krakow-31-01-2027-katolickie-randki/> |
 
 Facebook nie jest scrapowany automatycznie (wydarzenia z FB prowadzą zwykle do tych samych stron zapisów i wymagają logowania). Karty źródeł linkują do profili FB organizatorów, a wydarzenia znalezione tylko na FB można dopisać lokalnie.
+
+**PicMe** to Strefy Spotkań (masowe spotkania na żywo z aplikacją w tle), a nie klasyczny speed dating — dlatego ma własny typ „Strefa spotkań”. Krakowskie edycje w chwili pisania są na etapie „zbierają chętnych”: nie mają potwierdzonej daty ani miejsca, więc trafiają do sekcji „Jeszcze bez dokładnej daty” (z informacją o wstępnym terminie 14 stycznia 2027 i ceną „Wstęp wolny”). Adapter czyta publiczną funkcję RPC `event_public_list` z frontendu PicMe (publiczny klucz anon).
 
 ## Uruchomienie lokalne
 
@@ -38,7 +41,7 @@ Wymagania: Node.js 20+ (testowane na 24) i npm. Do aktualizacji danych z DateMe 
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:4173
-npm run update     # pobiera wydarzenia z 7 źródeł i zapisuje data/events.json + data/events.js
+npm run update     # pobiera wydarzenia z 8 źródeł i zapisuje data/events.json + data/events.js
 npm run check      # waliduje dane (unikalne ID, ceny, statusy, brak minionych dat)
 ```
 
@@ -67,6 +70,7 @@ scripts/
     dateme.mjs          # RSC (daty) + strony szczegółów (wiek, adres, bilety); curl z powodu 429 dla fetch
     fantastic.mjs       # kolumny z terminami + formularze zapisów (cena)
     euphire.mjs         # JSON-LD Event + notka o early bird
+    picme.mjs           # publiczne RPC event_public_list (Supabase) – Strefy Spotkań PicMe
     katolickie.mjs      # JSON-LD Product + regulaminowe grupy wiekowe z opisu
 ```
 

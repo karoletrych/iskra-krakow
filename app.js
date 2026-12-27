@@ -13,6 +13,7 @@
     queer: 'Queer',
     faith: 'Wiara',
     party: 'Impreza singli',
+    social: 'Strefa spotkań',
     english: 'English',
     education: 'Wyższe wykształcenie',
     mega: 'Mega 50+ osób',
@@ -24,6 +25,7 @@
     { id: 'speed', label: 'Speed dating' },
     { id: 'slow', label: 'Slow dating' },
     { id: 'themed', label: 'Tematyczne' },
+    { id: 'social', label: 'Strefa spotkań' },
     { id: 'party', label: 'Imprezy singli' },
     { id: 'queer', label: 'Queer' },
     { id: 'faith', label: 'Wiara' },
@@ -361,6 +363,14 @@
   }
 
   function compareSoon(a, b) {
+    // Wydarzenia bez dokładnej daty sortujemy po dacie wstępnej (jeśli jest),
+    // potem po godzinie i nazwie – dzięki temu PicMe trafia przed starsze zapowiedzi.
+    if (a.dateTBD || b.dateTBD) {
+      if (a.dateTBD !== b.dateTBD) return a.dateTBD ? 1 : -1;
+      const pa = String(a.preliminaryDate || '9999');
+      const pb = String(b.preliminaryDate || '9999');
+      if (pa !== pb) return pa.localeCompare(pb);
+    }
     return (
       String(a.date || '9999').localeCompare(String(b.date || '9999')) ||
       String(a.start || '99:99').localeCompare(String(b.start || '99:99')) ||
@@ -446,13 +456,18 @@
       ? 'Slow dating'
       : categories.has('speed')
         ? 'Speed dating'
-        : categories.has('party')
-          ? 'Impreza singli'
-          : categories.has('queer')
-            ? 'Queer dating'
-            : 'Randki';
+        : categories.has('social')
+          ? 'Strefa spotkań'
+          : categories.has('party')
+            ? 'Impreza singli'
+            : categories.has('queer')
+              ? 'Queer dating'
+              : 'Randki';
     add(primary, 'ink');
 
+    if (categories.has('social')) add('PicMe', 'soft');
+    if (badges.has('Wstęp wolny')) add('Wstęp wolny', 'free');
+    if (badges.has('Zapisy w aplikacji')) add('Zapisy w aplikacji', 'soft');
     if (categories.has('english')) add('English', 'english');
     if (categories.has('mega')) add('Mega 50+ osób', 'mega');
     if (categories.has('education')) add('Wyższe wykształcenie', 'soft');
@@ -485,8 +500,19 @@
     if (from == null) {
       return {
         unknown: true,
+        free: false,
         fromLabel: false,
         sub: event.sourceId === 'fantastic' ? 'organizator poda przy zapisie' : 'sprawdź u organizatora',
+      };
+    }
+    if (Number(from) === 0 && (to == null || Number(to) === 0)) {
+      return {
+        unknown: false,
+        free: true,
+        from: 0,
+        to: 0,
+        fromLabel: false,
+        sub: event.local ? 'wg Twojego zgłoszenia' : event.sourceId === 'picme' ? 'zapis przez aplikację PicMe' : 'bezpłatne wejście',
       };
     }
     const promos = (event.offers || []).filter(
@@ -500,7 +526,12 @@
     } else {
       sub = event.local ? 'wg Twojego zgłoszenia' : 'za osobę';
     }
-    return { unknown: false, from, to, fromLabel: to != null && to > from, sub };
+    return { unknown: false, free: false, from, to, fromLabel: to != null && to > from, sub };
+  }
+
+  function priceLabel(view) {
+    if (view.unknown || view.free) return 'Cena';
+    return view.fromLabel ? 'Cena od' : 'Cena';
   }
 
   function dealPriceHtml(event) {
@@ -508,19 +539,22 @@
     if (view.unknown) {
       return `<span class="deal-price deal-price--unknown"><span class="deal-price__text">Sprawdź cenę</span></span>`;
     }
+    if (view.free) {
+      return `<span class="deal-price deal-price--free"><span class="deal-price__text">Wstęp wolny</span></span>`;
+    }
     return `<span class="deal-price">${
       view.fromLabel ? '<span class="deal-price__from">od</span>' : ''
     }<span class="deal-price__num">${esc(formatPriceNumber(view.from))}</span><span class="deal-price__cur">zł</span></span>`;
   }
 
-  function availabilityMeta(status) {
-    if (status === 'available') return { label: 'Wolne miejsca', cls: 'available', icon: ICONS.check };
-    if (status === 'soldout') return { label: 'Brak miejsc', cls: 'soldout', icon: ICONS.close };
-    return { label: 'Sprawdź miejsca', cls: 'unknown', icon: ICONS.info };
+  function availabilityMeta(status, event = null) {
+    if (status === 'available') return { label: event?.availabilityLabel || 'Wolne miejsca', cls: 'available', icon: ICONS.check };
+    if (status === 'soldout') return { label: event?.availabilityLabel || 'Brak miejsc', cls: 'soldout', icon: ICONS.close };
+    return { label: event?.availabilityLabel || 'Sprawdź miejsca', cls: 'unknown', icon: ICONS.info };
   }
 
-  function availPillHtml(status) {
-    const meta = availabilityMeta(status);
+  function availPillHtml(status, event = null) {
+    const meta = availabilityMeta(status, event);
     return `<span class="avail-pill avail-pill--${meta.cls}">${meta.icon}${esc(meta.label)}</span>`;
   }
 
@@ -531,6 +565,7 @@
   }
 
   function offerStatusShort(item) {
+    if (item.statusLabel) return item.statusLabel;
     if (item.status === 'available') {
       return typeof item.slots === 'number' ? slotsShort(item.slots) : 'wolne';
     }
@@ -539,6 +574,7 @@
   }
 
   function offerStatusLong(item) {
+    if (item.statusLabel) return item.statusLabel;
     if (item.status === 'available') {
       return typeof item.slots === 'number' ? slotsLong(item.slots) : 'wolne miejsca';
     }
@@ -593,6 +629,7 @@
     const isSaved = favorites.has(String(event.id));
     const url = safeUrl(event.url);
     const cta = externalCtaLabel(event);
+    const view = priceView(event);
     const whenLine = event.dateTBD
       ? `<span class="meta-item">${ICONS.calendar}<span>Termin: ${esc(event.dateNote || 'wkrótce')}${
           event.start ? ` · godz. ${esc(event.start)}` : ''
@@ -617,12 +654,12 @@
         </div>
         <div class="card-deal">
           <div class="deal-price-col">
-            <span class="deal-label">${priceView(event).unknown ? 'Cena' : priceView(event).fromLabel ? 'Cena od' : 'Cena'}</span>
+            <span class="deal-label">${priceLabel(view)}</span>
             ${dealPriceHtml(event)}
-            <span class="deal-sub">${esc(priceView(event).sub)}</span>
+            <span class="deal-sub">${esc(view.sub)}</span>
           </div>
           <div class="deal-avail">
-            ${availPillHtml(event.availability)}
+            ${availPillHtml(event.availability, event)}
             <ul class="offer-list" aria-label="Ceny i dostępność">
               ${offersHtml(event)}
             </ul>
@@ -951,16 +988,18 @@
       </div>
       <div class="spotlight__deal">
         <div class="spotlight__price">
-          <span class="deal-label">${price.unknown ? 'Cena' : price.fromLabel ? 'Cena od' : 'Cena'}</span>
+          <span class="deal-label">${priceLabel(price)}</span>
           ${
             price.unknown
               ? '<strong style="font-size:20px">Sprawdź cenę</strong>'
-              : `<strong>${esc(formatPriceNumber(price.from))}<small>zł</small></strong>`
+              : price.free
+                ? '<strong style="font-size:20px">Wstęp wolny</strong>'
+                : `<strong>${esc(formatPriceNumber(price.from))}<small>zł</small></strong>`
           }
-          <span>${esc(priceSummary || price.sub)}</span>
+          <span>${esc(price.free ? price.sub : priceSummary || price.sub)}</span>
         </div>
         <div class="spotlight__avail">
-          ${availPillHtml(event.availability)}
+          ${availPillHtml(event.availability, event)}
           ${slotsSummary ? `<span class="spotlight__slots">${esc(slotsSummary)}</span>` : ''}
         </div>
       </div>
@@ -973,7 +1012,11 @@
     const future = all.filter((event) => (event.dateTBD ? true : event.date && event.date >= today));
     const dated = future.filter((event) => !event.dateTBD);
     const available = future.filter((event) => event.availability === 'available');
-    const prices = future.map((event) => event.price?.from).filter((price) => typeof price === 'number');
+    // „Ceny od” liczymy z płatnych, potwierdzonych terminów – darmowe Strefy Spotkań PicMe
+    // (bez potwierdzonej daty) nie zaburzają statystyki cen speed datingów.
+    const prices = dated
+      .map((event) => event.price?.from)
+      .filter((price) => typeof price === 'number' && price > 0);
     const minPrice = prices.length ? Math.min(...prices) : null;
 
     $('#stat-events').textContent = String(dated.length);
@@ -1180,9 +1223,10 @@
     const isLocal = event.local;
     const isSaved = favorites.has(String(event.id));
     const dateKnown = !event.dateTBD && event.date;
+    const dateNoteText = event.dateNote || 'termin wkrótce';
     const dateValue = dateKnown
       ? `${esc(formatDateLong(event.date))}`
-      : `${esc(event.dateNote || 'Termin wkrótce')}`;
+      : `${esc(dateNoteText.charAt(0).toUpperCase() + dateNoteText.slice(1))}`;
     const dateSub = dateKnown
       ? event.date === todayISO()
         ? 'Dziś'
@@ -1236,11 +1280,11 @@
           <div class="drawer-deal">
             <div class="drawer-deal__top">
               <div class="drawer-deal__price">
-                <span class="deal-label">${price.unknown ? 'Cena' : price.fromLabel ? 'Cena od' : 'Cena'}</span>
+                <span class="deal-label">${priceLabel(price)}</span>
                 ${dealPriceHtml(event)}
                 <span class="deal-sub">${esc(price.sub)}</span>
               </div>
-              ${availPillHtml(event.availability)}
+              ${availPillHtml(event.availability, event)}
             </div>
             ${event.price?.note ? `<p class="drawer-deal__note">${esc(event.price.note)}</p>` : ''}
             <ul class="drawer-offers" aria-label="Ceny i dostępność szczegółowo">

@@ -1601,6 +1601,11 @@ svg {
   color: var(--purple);
 }
 
+.tag--free {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
 .fav-btn {
   width: 36px;
   height: 36px;
@@ -1789,13 +1794,19 @@ svg {
   letter-spacing: 0;
 }
 
-.deal-price--unknown .deal-price__text {
+.deal-price--unknown .deal-price__text,
+.deal-price--free .deal-price__text {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 760;
   letter-spacing: -0.03em;
   line-height: 1.05;
   white-space: normal;
+}
+
+.deal-price--free .deal-price__text {
+  color: var(--green);
+  font-size: 22px;
 }
 
 .deal-sub {
@@ -1969,7 +1980,7 @@ svg {
 /* TBD section */
 
 .tbd-section {
-  margin-top: 8px;
+  margin: 0 0 36px;
   padding: 22px;
   border: 1px dashed var(--line-strong);
   border-radius: 24px;
@@ -2150,7 +2161,7 @@ svg {
 
 .sources-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
