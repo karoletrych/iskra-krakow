@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2026-12-27T16:40:08.853Z",
+  "generatedAt": "2026-12-27T16:41:22.512Z",
   "city": "Kraków",
   "sources": [
     {
