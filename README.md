@@ -2,6 +2,8 @@
 
 Agregator speed datingów, slow datingów i randek tematycznych w Krakowie. Łączy oferty z 7 stron organizatorów w jeden czytelny kalendarz, w którym od razu widać **cenę** (także osobno dla kobiet i mężczyzn) oraz **wolne miejsca**.
 
+**Live:** <https://karoletrych.github.io/iskra-krakow/>
+
 Strona jest w 100% statyczna (HTML + CSS + waniliowy JS), bez frameworka i bez backendu. Dane leżą w `data/events.json` i `data/events.js`, a `npm run update` odświeża je ze źródeł.
 
 ## Co potrafi
@@ -115,13 +117,13 @@ Statusy ofert: `available`, `waitlist` (brak miejsc / lista rezerwowa), `unknown
 
 ## Hosting
 
-Repozytorium jest prywatne. Strona jest kompletnie statyczna, więc można ją hostować na:
+Strona jest hostowana na **GitHub Pages**:
 
-- **GitHub Pages** — wymaga konta GitHub Pro/Team przy prywatnym repozytorium (dla prywatnych repo na planie Free Pages nie są dostępne). Źródło: branch `main`, katalog `/`.
-- **Cloudflare Pages / Netlify / Vercel** — darmowe połączenie z prywatnym repozytorium GitHub; wystarczy brak komendy build i katalog wyjściowy `/` (lub `dist`, jeśli kiedyś dodasz build).
-- dowolnym innym hostingu statycznym (S3, Nginx, itp.).
+- URL: <https://karoletrych.github.io/iskra-krakow/>
+- Źródło: branch `main`, katalog `/` (build typu legacy, bez Actions).
+- Repozytorium jest publiczne, bo GitHub Pages dla prywatnych repo wymaga płatnego planu GitHub Pro/Team. Dla prywatnego repo można zamiast tego użyć Cloudflare Pages / Netlify / Vercel (katalog wyjściowy `/`, bez komendy build).
 
-Aktualizacje z GitHub Actions commitują tylko `data/events.json` i `data/events.js`, więc hosting ze źródłem w branchu `main` od razu je widzi.
+Aktualizacje z GitHub Actions commitują tylko `data/events.json` i `data/events.js`, więc Pages od razu publikuje świeże dane. Można też podłączyć własną domenę w ustawieniach Pages.
 
 ## Ograniczenia i uwagi
 
