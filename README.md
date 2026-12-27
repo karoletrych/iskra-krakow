@@ -2,7 +2,7 @@
 
 Agregator speed datingów, slow datingów i randek tematycznych w Krakowie. Łączy oferty z 8 stron organizatorów w jeden czytelny kalendarz, w którym od razu widać **cenę** (także osobno dla kobiet i mężczyzn) oraz **wolne miejsca**.
 
-**Live:** <https://karoletrych.github.io/iskra-krakow/>
+**Live:** <https://iskra-krakow.netlify.app/>
 
 Strona jest w 100% statyczna (HTML + CSS + waniliowy JS), bez frameworka i bez backendu. Dane leżą w `data/events.json` i `data/events.js`, a `npm run update` odświeża je ze źródeł.
 
@@ -42,6 +42,7 @@ npm install
 npm run dev        # http://127.0.0.1:4173
 npm run update     # pobiera wydarzenia z 8 źródeł i zapisuje data/events.json + data/events.js
 npm run check      # waliduje dane (unikalne ID, ceny, statusy, brak minionych dat)
+npm run build      # buduje dist/ do publikacji na Netlify
 ```
 
 Przydatne warianty:
@@ -59,6 +60,7 @@ Strona nie wymaga budowania — `index.html` można otworzyć też bezpośrednio
 scripts/
   update.mjs            # orkiestrator: odpala adaptery, scala, deduplikuje, zapisuje dane
   check.mjs             # walidacja danych
+  build.mjs             # buduje dist/ z plikami strony do publikacji na Netlify
   serve.mjs             # prosty serwer statyczny do podglądu
   sources.mjs           # metadane źródeł (nazwa, URL, FB, kolor, opis)
   lib.mjs               # wspólne helpery (HTTP, JSON-LD, ceny, dostępność, finalizeEvent)
@@ -74,6 +76,7 @@ scripts/
 ```
 
 - `npm run update` zapisuje `data/events.json` (do integracji) oraz `data/events.js` (`window.ISKRA_DATA = ...`, ładowany przez stronę).
+- Workflow `update.yml` po commicie nowych danych buduje `dist/` i publikuje go na Netlify; zwykłe zmiany w kodzie publikuje `deploy.yml` po pushu na `main`.
 - Jeśli pojedyncze źródło nie odpowie, skrypt **zachowuje jego wydarzenia z poprzedniej aktualizacji** i loguje ostrzeżenie. Jeśli nie zbierze nic — przerywa, żeby nie nadpisać danych pustym plikiem.
 - Minione terminy są odfiltrowywane po dacie (czas warszawski). Wydarzenia bez dokładnej daty (np. „styczeń 2027” z Randek Fantastic) trafiają do sekcji „Jeszcze bez dokładnej daty”.
 - Każde wydarzenie przechodzi przez `finalizeEvent()` w `scripts/lib.mjs`, które liczy `price.from`/`price.to`, status dostępności i kategorię `promo` (promocja tylko przy dostępnym wariancie).
@@ -120,13 +123,12 @@ Statusy ofert: `available`, `waitlist` (brak miejsc / lista rezerwowa), `unknown
 
 ## Hosting
 
-Strona jest hostowana na **GitHub Pages**:
+Strona jest hostowana na **Netlify**:
 
-- URL: <https://karoletrych.github.io/iskra-krakow/>
-- Źródło: branch `main`, katalog `/` (build typu legacy, bez Actions).
-- Repozytorium jest publiczne, bo GitHub Pages dla prywatnych repo wymaga płatnego planu GitHub Pro/Team. Dla prywatnego repo można zamiast tego użyć Cloudflare Pages / Netlify / Vercel (katalog wyjściowy `/`, bez komendy build).
-
-Aktualizacje z GitHub Actions commitują tylko `data/events.json` i `data/events.js`, więc Pages od razu publikuje świeże dane. Można też podłączyć własną domenę w ustawieniach Pages.
+- URL: <https://iskra-krakow.netlify.app/>
+- Projekt Netlify: `iskra-krakow`; katalog publikacji: `dist/` (budowany przez `npm run build`, konfiguracja w `netlify.toml`).
+- Automatyczne wdrażanie: `.github/workflows/deploy.yml` publikuje stronę po każdym pushu na `main`, a `.github/workflows/update.yml` publikuje świeże dane zaraz po ich commicie. Oba workflow korzystają z sekretów repozytorium `NETLIFY_AUTH_TOKEN` i `NETLIFY_SITE_ID`.
+- GitHub Pages nie jest już używany.
 
 ## Ograniczenia i uwagi
 

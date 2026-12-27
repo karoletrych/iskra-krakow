@@ -1,7 +1,12 @@
 node_modules/
+dist/
+.netlify/
 scripts/.cache/
 .DS_Store
 Thumbs.db
 *.log
 .env
 .env.*
+
+# Local Netlify folder
+.netlify

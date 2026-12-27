@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-events
+  group: publikacja-strony
   cancel-in-progress: false
 
 jobs:
@@ -37,9 +37,11 @@ jobs:
         run: npm run check
 
       - name: Zapisz zmiany, jeśli są
+        id: commit
         run: |
           if git diff --quiet -- data/; then
             echo "Brak zmian w danych — nic nie commituję."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -47,3 +49,15 @@ jobs:
           git add data/events.json data/events.js
           git commit -m "chore: aktualizacja wydarzeń $(date -u +%Y-%m-%d)"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Zbuduj stronę
+        if: steps.commit.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Opublikuj na Netlify
+        if: steps.commit.outputs.changed == 'true'
+        run: npx --yes netlify-cli@27.33.0 deploy --prod --dir=dist --no-build --site "$NETLIFY_SITE_ID"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
