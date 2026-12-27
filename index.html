@@ -3,24 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Iskra Kraków — wszystkie speed datingi w Krakowie w jednym miejscu</title>
+    <title>Speed dating w Krakowie — Iskra Kraków</title>
     <meta
       name="description"
-      content="Agregator speed datingów, slow datingów i randek tematycznych w Krakowie. Porównaj terminy, ceny dla kobiet i mężczyzn oraz wolne miejsca z 8 stron organizatorów."
+      content="Wszystkie speed datingi i randki w Krakowie z 8 stron organizatorów w jednym miejscu. Sprawdź termin, cenę i wolne miejsca dla kobiet i mężczyzn."
     />
-    <meta name="theme-color" content="#F6F0E4" />
-    <meta property="og:title" content="Iskra Kraków — speed datingi w jednym miejscu" />
+    <meta name="theme-color" content="#f7f2e8" />
+    <meta property="og:title" content="Speed dating w Krakowie — Iskra Kraków" />
     <meta
       property="og:description"
-      content="Wszystkie speed datingi w Krakowie z 8 źródeł. Sprawdź cenę i wolne miejsca, zanim się zapiszesz."
+      content="Wszystkie ogłoszenia z 8 stron organizatorów w jednym miejscu. Ceny i wolne miejsca od razu przy każdym wydarzeniu."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1614'/%3E%3Cpath d='M16 4c.9 6.9 4.1 10.1 11 11-6.9.9-10.1 4.1-11 11-.9-6.9-4.1-10.1-11-11 6.9-.9 10.1-4.1 11-11Z' fill='%23F25A3C'/%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1916'/%3E%3Cpath d='M16 5c1 6.9 4.1 10 11 11-6.9 1-10 4.1-11 11-1-6.9-4.1-10-11-11 6.9-1 10-4.1 11-11Z' fill='%23ef5a38'/%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -28,26 +31,24 @@
     <script defer src="app.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#wydarzenia">Przejdź od razu do wydarzeń</a>
+    <a class="skip-link" href="#wydarzenia">Przejdź do wydarzeń</a>
 
     <header class="site-header" id="top">
       <div class="container site-header__inner">
         <a class="logo" href="#top" aria-label="Iskra Kraków — strona główna">
           <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 2.5c1 7.6 4.4 11 12 12-7.6 1-11 4.4-12 12-1-7.6-4.4-11-12-12 7.6-1 11-4.4 12-12Z" fill="currentColor" />
-            <circle cx="26.5" cy="6" r="2.2" fill="currentColor" />
           </svg>
-          <span class="logo__word">iskra</span>
+          <span class="logo__word">Iskra</span>
           <span class="logo__city">Kraków</span>
         </a>
 
-        <nav class="site-nav" aria-label="Główna nawigacja">
+        <nav class="site-nav" aria-label="Nawigacja">
           <a href="#wydarzenia">Wydarzenia</a>
           <a href="#zrodla">Źródła</a>
-          <a href="#wiedza">Dobrze wiedzieć</a>
         </nav>
 
-        <button class="btn btn--small btn--ink header-add" type="button" data-action="add-event">
+        <button class="btn btn--primary btn--sm header-add" type="button" data-action="add-event">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
           <span>Dodaj wydarzenie</span>
         </button>
@@ -55,135 +56,62 @@
     </header>
 
     <main>
-      <!-- HERO -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero__grid">
-          <div class="hero__copy">
-            <p class="eyebrow">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              Kraków · agregator randek · 8 źródeł
+      <section class="intro" aria-labelledby="page-title">
+        <div class="container intro__inner">
+          <div class="intro__copy">
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Kraków · agregator randek</p>
+            <h1 id="page-title">Speed dating <em>w Krakowie</em></h1>
+            <p class="intro__lead">
+              Wszystkie ogłoszenia z 8 stron organizatorów w jednym miejscu. Ceny i wolne miejsca widzisz od razu przy każdym wydarzeniu.
             </p>
-            <h1 id="hero-title">Złap <em>iskrę</em><br />w Krakowie.</h1>
-            <p class="hero__lead">
-              Wszystkie speed datingi, slow datingi i randki tematyczne z krakowskich stron i profili organizatorów — w jednym, czytelnym miejscu. Zobacz cenę i wolne miejsca, zanim gdziekolwiek klikniesz.
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--coral btn--large" href="#wydarzenia">
-                Zobacz terminy
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-              </a>
-              <button class="btn btn--ghost btn--large" type="button" data-action="add-event">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-                Dodaj coś z FB
-              </button>
-            </div>
-            <div class="hero__proof">
-              <div class="avatar-stack" id="hero-avatars" aria-hidden="true"></div>
-              <p id="hero-proof-text">Łączymy 8 źródeł w jeden kalendarz.</p>
-            </div>
-            <dl class="hero__stats" id="hero-stats" aria-label="W skrócie">
-              <div>
-                <dt>Terminy</dt>
-                <dd id="stat-events">—</dd>
-              </div>
-              <div>
-                <dt>Z wolnymi miejscami</dt>
-                <dd id="stat-available">—</dd>
-              </div>
-              <div>
-                <dt>Ceny od</dt>
-                <dd id="stat-price">—</dd>
-              </div>
-            </dl>
           </div>
-
-          <div class="hero__art">
-            <div class="hero-blob" aria-hidden="true"></div>
-            <svg class="hero-spark hero-spark--one" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M16 1c1.1 8.9 5 12.8 14 14-9 1.2-12.9 5.1-14 14-1.1-8.9-5-12.8-14-14 9-1.2 12.9-5.1 14-14Z" fill="currentColor" />
-            </svg>
-            <svg class="hero-spark hero-spark--two" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M16 1c1.1 8.9 5 12.8 14 14-9 1.2-12.9 5.1-14 14-1.1-8.9-5-12.8-14-14 9-1.2 12.9-5.1 14-14Z" fill="currentColor" />
-            </svg>
-            <div class="hero-sticker hero-sticker--one" aria-hidden="true">wolne miejsca od razu na karcie</div>
-            <div class="hero-sticker hero-sticker--two" aria-hidden="true">ceny K / M osobno</div>
-            <div class="spotlight-wrap">
-              <article class="spotlight" id="spotlight" aria-label="Najbliższy wolny termin"></article>
-            </div>
-          </div>
+          <div class="intro__stats" id="intro-stats" aria-label="W skrócie"></div>
         </div>
       </section>
 
-      <!-- TICKER -->
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track" id="ticker-track"></div>
-      </div>
-
-      <!-- LISTING -->
-      <section class="listing" id="wydarzenia" aria-labelledby="listing-title">
+      <section class="listing" id="wydarzenia" aria-label="Wydarzenia">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="kicker">Kalendarz</p>
-              <h2 id="listing-title">Co, gdzie i za ile?</h2>
-            </div>
-            <p class="section-head__desc">
-              Filtruj po terminie, wieku i typie wydarzenia. Cena oraz dostępność są zawsze na wierzchu karty — także wtedy, gdy różnią się dla kobiet i mężczyzn.
-            </p>
-          </div>
-
           <div class="filters" id="filters" aria-label="Filtry wydarzeń">
             <div class="filters__top">
               <label class="search-box" for="search-input">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.2-3.2" /></svg>
-                <input id="search-input" type="search" placeholder="Szukaj: nazwa, lokal…" autocomplete="off" spellcheck="false" />
-                <kbd>/</kbd>
+                <input id="search-input" type="search" placeholder="Szukaj: nazwa, lokal, organizator…" autocomplete="off" spellcheck="false" />
               </label>
 
-              <label class="field-box" for="date-filter">
-                <span class="field-box__label">Kiedy</span>
-                <select id="date-filter"></select>
-              </label>
+              <select id="date-filter" class="filter-select" aria-label="Kiedy"></select>
+              <select id="age-filter" class="filter-select" aria-label="Mój wiek"></select>
 
-              <label class="field-box" for="age-filter">
-                <span class="field-box__label">Mój wiek</span>
-                <select id="age-filter"></select>
-              </label>
+              <select id="availability-filter" class="filter-select filter-select--availability" aria-label="Dostępność miejsc">
+                <option value="all">Miejsca: wszystkie</option>
+                <option value="women">Miejsca: kobiety</option>
+                <option value="men">Miejsca: mężczyźni</option>
+              </select>
 
-              <label class="field-box" for="sort-filter">
-                <span class="field-box__label">Sortuj</span>
-                <select id="sort-filter">
-                  <option value="soon">Najbliższe terminy</option>
-                  <option value="cheap">Najtaniej</option>
-                  <option value="slots">Najwięcej wolnych miejsc</option>
-                </select>
-              </label>
+              <select id="sort-filter" class="filter-select" aria-label="Sortuj">
+                <option value="soon">Najbliższe</option>
+                <option value="cheap">Najtańsze</option>
+                <option value="slots">Najwięcej miejsc</option>
+              </select>
 
-              <button class="toggle-btn toggle-btn--available" id="available-toggle" type="button" aria-pressed="false">
-                <span class="toggle-dot" aria-hidden="true"></span>
-                Tylko wolne miejsca
-              </button>
-
-              <button class="toggle-btn toggle-btn--saved" id="saved-toggle" type="button" aria-pressed="false">
+              <button class="toggle-btn" id="saved-toggle" type="button" aria-pressed="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg>
                 <span>Zapisane</span>
                 <span class="count-badge" id="saved-count">0</span>
               </button>
             </div>
 
-            <div class="filters__types" id="type-chips" role="group" aria-label="Rodzaj wydarzenia"></div>
+            <div class="type-tabs" id="type-chips" role="group" aria-label="Rodzaj wydarzenia"></div>
             <div class="filters__active" id="active-filters" hidden></div>
           </div>
 
           <div class="results-bar">
             <p class="results-count" id="results-count" aria-live="polite">Wczytuję wydarzenia…</p>
-            <p class="results-updated">
-              <span class="live-dot" aria-hidden="true"></span>
+            <p class="results-meta">
               Dane sprawdzone: <time id="updated-at">—</time>
             </p>
           </div>
 
-          <div class="stale-banner" id="stale-banner" hidden>
+          <div class="notice notice--warn" id="stale-banner" hidden>
             <strong>Dane mogą być nieaktualne.</strong>
             <span id="stale-text"></span>
           </div>
@@ -192,100 +120,43 @@
           <div id="results" class="results" aria-live="polite"></div>
 
           <div class="empty-state" id="empty-state" hidden>
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M32 6c2 14.2 9.8 22 24 24-14.2 2-22 9.8-24 24-2-14.2-9.8-22-24-24 14.2-2 22-9.8 24-24Z" />
-            </svg>
-            <h3 id="empty-title">Nic nie znaleźliśmy</h3>
-            <p id="empty-text">Spróbuj poluzować filtry albo poszukaj w całym kalendarzu.</p>
-            <button class="btn btn--ink" type="button" id="empty-reset">Wyczyść filtry</button>
+            <h3 id="empty-title">Brak wyników</h3>
+            <p id="empty-text">Zmień filtry albo wyczyść wszystko, żeby zobaczyć całą listę.</p>
+            <button class="btn btn--primary btn--sm" type="button" id="empty-reset">Wyczyść filtry</button>
           </div>
+
+          <p class="listing-note">
+            Nie sprzedajemy biletów. Zapisy i płatność odbywają się u organizatora — ceny i dostępność potwierdź przed zapisem.
+          </p>
         </div>
       </section>
 
-      <!-- DOBRZE WIEDZIEĆ -->
-      <section class="info-band" id="wiedza" aria-labelledby="info-title">
-        <div class="container">
-          <div class="section-head section-head--tight">
-            <div>
-              <p class="kicker">Dobrze wiedzieć</p>
-              <h2 id="info-title">Zanim klikniesz „zapisz się”</h2>
-            </div>
-          </div>
-          <div class="info-grid">
-            <article class="info-card">
-              <span class="info-card__num">01</span>
-              <h3>Ceny bywają różne dla kobiet i mężczyzn</h3>
-              <p>Organizatorzy często stosują promocje dla jednej płci. Dlatego pokazujemy cenę „od”, a obok dokładne kwoty dla kobiet i mężczyzn — bez niespodzianek przy płatności.</p>
-            </article>
-            <article class="info-card">
-              <span class="info-card__num">02</span>
-              <h3>Wolne miejsca pochodzą od organizatora</h3>
-              <p>Tam, gdzie serwis podaje liczbę miejsc (albo listę rezerwową), widzisz ją od razu na karcie. Gdy organizator nie udostępnia stanu miejsc, uczciwie oznaczamy to jako „sprawdź miejsca”.</p>
-            </article>
-            <article class="info-card">
-              <span class="info-card__num">03</span>
-              <h3>Nie sprzedajemy biletów</h3>
-              <p>Iskra zbiera tylko ogłoszenia. Zapisy i płatność odbywają się na stronie organizatora, do której prowadzi przycisk „Zapisz się”. Ceny i terminy zawsze potwierdź w źródle.</p>
-            </article>
-          </div>
-          <div class="info-tip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8.5 12 12l7-3.5M5 15.5 12 12l7 3.5" /></svg>
-            <p><strong>Widzisz wydarzenie tylko na Facebooku?</strong> Dopisz je do listy przyciskiem „Dodaj wydarzenie” — zapisze się lokalnie w Twojej przeglądarce, razem z ceną i dostępnością, które wpiszesz.</p>
-            <button class="btn btn--small btn--ink" type="button" data-action="add-event">Dodaj z FB</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ŹRÓDŁA -->
       <section class="sources" id="zrodla" aria-labelledby="sources-title">
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="kicker">Skąd to wszystko wiemy?</p>
-              <h2 id="sources-title">8 źródeł, jedno miejsce</h2>
+              <p class="eyebrow eyebrow--plain">Źródła</p>
+              <h2 id="sources-title">Skąd bierzemy wydarzenia</h2>
             </div>
-            <p class="section-head__desc">
-              Regularnie zaglądamy na strony organizatorów i ich profile na Facebooku. Facebook jest dla nas tropem, a ceny i wolne miejsca bierzemy tam, gdzie faktycznie można się zapisać. Kliknij źródło, aby zobaczyć tylko jego wydarzenia.
-            </p>
+            <p>Dane pobieramy automatycznie ze stron organizatorów. Facebook służy jako trop — wydarzenia znalezione tylko tam możesz dopisać ręcznie.</p>
           </div>
           <div class="sources-grid" id="sources-grid"></div>
+          <p class="sources-foot">
+            Masz wydarzenie, którego nie ma na liście?
+            <button class="link-btn" type="button" data-action="add-event">Dodaj je z Facebooka lub innej strony</button>
+            — zapisze się tylko w tej przeglądarce.
+          </p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container site-footer__grid">
-        <div class="site-footer__brand">
-          <a class="logo logo--light" href="#top" aria-label="Iskra Kraków — do góry">
-            <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M16 2.5c1 7.6 4.4 11 12 12-7.6 1-11 4.4-12 12-1-7.6-4.4-11-12-12 7.6-1 11-4.4 12-12Z" fill="currentColor" />
-              <circle cx="26.5" cy="6" r="2.2" fill="currentColor" />
-            </svg>
-            <span class="logo__word">iskra</span>
-            <span class="logo__city">Kraków</span>
-          </a>
-          <p>Wszystkie speed datingi w Krakowie w jednym miejscu. Bez rejestracji, bez prowizji od organizerów — po prostu czytelny przegląd.</p>
-        </div>
-        <div class="site-footer__col">
-          <h3>Na stronie</h3>
-          <a href="#wydarzenia">Wydarzenia</a>
-          <a href="#zrodla">Źródła i organizatorzy</a>
-          <a href="#wiedza">Dobrze wiedzieć</a>
-          <button class="link-btn" type="button" data-action="add-event">Dodaj wydarzenie</button>
-        </div>
-        <div class="site-footer__col">
-          <h3>Dane</h3>
-          <p>Ostatnia aktualizacja:<br /><time id="footer-updated">—</time></p>
-          <p>Kolejne odświeżenie danych odbywa się automatycznie.</p>
-        </div>
-      </div>
-      <div class="container site-footer__bottom">
-        <p>Iskra Kraków to nieoficjalny agregator. Nie jesteśmy organizatorem żadnego z wydarzeń. Nazwy i znaki towarowe należą do ich właścicieli.</p>
-        <p>Zrobione z iskrą w Krakowie.</p>
+      <div class="container site-footer__inner">
+        <p><strong>Iskra Kraków</strong> — agregator ogłoszeń. Nie jesteśmy organizatorem wydarzeń; nazwy i treści należą do ich właścicieli.</p>
+        <p>Dane sprawdzone: <time id="footer-updated">—</time></p>
       </div>
     </footer>
 
-    <!-- DRAWER / MODAL / TOAST -->
     <div id="drawer-root"></div>
     <div id="modal-root"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

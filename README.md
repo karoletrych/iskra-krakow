@@ -8,13 +8,13 @@ Strona jest w 100% statyczna (HTML + CSS + waniliowy JS), bez frameworka i bez b
 
 ## Co potrafi
 
-- **Filtry**: szukajka, termin (dziś / 7 dni / 30 dni / miesiąc), wiek, typ wydarzenia, tylko wolne miejsca, tylko zapisane, źródło, sortowanie (najbliższe / najtaniej / najwięcej miejsc).
-- **Ceny i dostępność na karcie**: cena „od” + osobne wiersze dla kobiet i mężczyzn, liczba wolnych miejsc albo „lista rezerwowa” / „sprawdź miejsca”.
+- **Filtry**: szukajka, termin (dziś / 7 dni / 30 dni / miesiąc), wiek, typ wydarzenia, **dostępność z podziałem na płeć** (wszystkie / wolne dla kobiet / wolne dla mężczyzn), tylko zapisane, źródło, sortowanie (najbliższe / najtaniej / najwięcej miejsc).
+- **Ceny i dostępność na karcie**: cena główna + rozbicie K/M, plakietka dostępności + podsumowanie typu „K: 4 wolne · M: lista rezerwowa”. Przy włączonym filtrze płci plakietka zmienia się na „Wolne dla kobiet” / „Wolne dla mężczyzn”, a wydarzenia bez miejsc dla wybranej płci znikają z listy (np. Speed-Dates ma listę rezerwową dla mężczyzn, a Svatka Slow Dating tylko dla kobiet).
 - **Szczegóły w panelu bocznym**: pełny opis, adres i link do mapy, rozbicie cen i dostępności, data sprawdzenia, link do źródła i Facebooka organizatora.
 - **Ulubione** zapisane w `localStorage`.
 - **Eksport do kalendarza** (`.ics`) i kopiowanie linku do wydarzenia (deep link `#e=...`).
 - **Dodawanie wydarzeń z Facebooka** — lokalnie, w przeglądarce (`localStorage`), z ceną, wiekiem i dostępnością. Można je edytować i usuwać.
-- **Źródła**: karty organizatorów z licznikiem terminów i przyciskiem filtrowania; karta „Facebook” z dodawaniem znalezisk.
+- **Źródła**: karty organizatorów z licznikiem terminów, linkami do strony/FB i przyciskiem filtrowania; osobny link do dodawania znalezisk z Facebooka.
 - **Automatyczna aktualizacja** dwa razy dziennie przez GitHub Actions (`.github/workflows/update.yml`).
 
 ## Źródła (stan na 27.12.2026)
@@ -87,7 +87,7 @@ scripts/
 
 ## Jak działa strona
 
-- `index.html` — szkielet strony (hero, ticker, lista, sekcja informacyjna, źródła, stopka, kontenery panelu i modala).
+- `index.html` — szkielet strony (intro ze statystykami, filtry, lista pogrupowana miesięcznie, źródła, stopka, kontenery panelu i modala).
 - `styles.css` — cały design (zmienne kolorów, layout, komponenty, responsywność, reduced motion).
 - `app.js` — stan filtrów, render listy pogrupowanej po dniach, panel szczegółów, formularz lokalnych wydarzeń, ulubione, `.ics`, deep linki.
 - `data/events.js`, `data/events.json` — generowane dane.

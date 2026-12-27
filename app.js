@@ -6,20 +6,6 @@
 
   const DATA = window.ISKRA_DATA || { generatedAt: new Date().toISOString(), sources: [], events: [] };
   const SOURCE_BY_ID = Object.fromEntries((DATA.sources || []).map((source) => [source.id, source]));
-  const CATEGORY_LABELS = {
-    speed: 'Speed dating',
-    slow: 'Slow dating',
-    themed: 'Tematyczne',
-    queer: 'Queer',
-    faith: 'Wiara',
-    party: 'Impreza singli',
-    social: 'Strefa spotkań',
-    english: 'English',
-    education: 'Wyższe wykształcenie',
-    mega: 'Mega 50+ osób',
-    travel: 'Podróże',
-    sport: 'Sport',
-  };
   const TYPE_FILTERS = [
     { id: 'all', label: 'Wszystkie' },
     { id: 'speed', label: 'Speed dating' },
@@ -71,20 +57,6 @@
     favorites: 'iskra-favorites-v1',
     local: 'iskra-local-events-v1',
   };
-  const TICKER_ITEMS = [
-    'Speed dating',
-    'Slow dating',
-    'Queer dating',
-    'Tennis dating',
-    'Squash dating',
-    'Po angielsku',
-    'Katolickie randki',
-    'Dla 45+',
-    'Mega 50+ osób',
-    'Z potańcówką',
-    'Rozmowy 5–7 minut',
-  ];
-
   const ICONS = {
     clock:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
@@ -120,7 +92,7 @@
     age: null,
     type: 'all',
     sourceId: null,
-    onlyAvailable: false,
+    availability: 'all', // 'all' | 'women' | 'men'
     onlySaved: false,
     sort: 'soon',
     highlightId: null,
@@ -207,11 +179,6 @@
   function formatDateLong(iso) {
     const p = dateParts(iso);
     return `${p.weekday}, ${p.day} ${p.monthGen} ${p.year}`;
-  }
-
-  function formatDateShort(iso) {
-    const p = dateParts(iso);
-    return `${p.day} ${p.monthGen} ${p.year}`;
   }
 
   function formatActual(iso) {
@@ -397,13 +364,39 @@
     return list;
   }
 
+  /**
+   * Czy oferta pasuje do wybranej płci i ma wolne miejsca?
+   * Oferty z jedną pulą („Bilety”, „Wejście”) traktujemy jako wspólne dla obu płci.
+   */
+  function offerAvailableForGender(item, gender) {
+    if (item.status !== 'available') return false;
+    if (gender === 'women' && item.label === 'Mężczyźni') return false;
+    if (gender === 'men' && item.label === 'Kobiety') return false;
+    return true;
+  }
+
+  /**
+   * gender: 'all' | 'women' | 'men'. Dla 'all' wystarczy, że wydarzenie ma
+   * jakiekolwiek wolne miejsce; dla 'women'/'men' sprawdzamy ofertę płci.
+   */
+  function eventHasAvailability(event, gender = 'all') {
+    if (gender === 'all') return event.availability === 'available';
+    return (event.offers || []).some((item) => offerAvailableForGender(item, gender));
+  }
+
+  function availabilityFilterLabel(value) {
+    if (value === 'women') return 'Wolne miejsca: kobiety';
+    if (value === 'men') return 'Wolne miejsca: mężczyźni';
+    return '';
+  }
+
   function passesFilters(event, today, { ignoreType = false } = {}) {
     if (!event.dateTBD && event.date && event.date < today) return false;
 
     if (state.onlySaved && !favorites.has(String(event.id))) return false;
     if (state.sourceId && event.sourceId !== state.sourceId) return false;
     if (!ignoreType && state.type !== 'all' && !event.categories.includes(state.type)) return false;
-    if (state.onlyAvailable && event.availability !== 'available') return false;
+    if (state.availability !== 'all' && !eventHasAvailability(event, state.availability)) return false;
 
     if (state.age != null) {
       const min = event.ageMin;
@@ -547,21 +540,31 @@
     }<span class="deal-price__num">${esc(formatPriceNumber(view.from))}</span><span class="deal-price__cur">zł</span></span>`;
   }
 
-  function availabilityMeta(status, event = null) {
-    if (status === 'available') return { label: event?.availabilityLabel || 'Wolne miejsca', cls: 'available', icon: ICONS.check };
-    if (status === 'soldout') return { label: event?.availabilityLabel || 'Brak miejsc', cls: 'soldout', icon: ICONS.close };
-    return { label: event?.availabilityLabel || 'Sprawdź miejsca', cls: 'unknown', icon: ICONS.info };
+  function availabilityMeta(status) {
+    if (status === 'available') return { label: 'Wolne miejsca', cls: 'available', icon: ICONS.check };
+    if (status === 'soldout') return { label: 'Brak miejsc', cls: 'soldout', icon: ICONS.close };
+    return { label: 'Sprawdź miejsca', cls: 'unknown', icon: ICONS.info };
+  }
+
+  /** Etykieta dostępności z uwzględnieniem wybranego filtra płci i własnych opisów źródeł. */
+  function availabilityLabelFor(event, fallback) {
+    if (!event) return fallback;
+    if (event.availabilityLabel) return event.availabilityLabel;
+    if (event.availability === 'available' && state.availability !== 'all' && eventHasAvailability(event, state.availability)) {
+      return state.availability === 'women' ? 'Wolne dla kobiet' : 'Wolne dla mężczyzn';
+    }
+    return fallback;
   }
 
   function availPillHtml(status, event = null) {
-    const meta = availabilityMeta(status, event);
-    return `<span class="avail-pill avail-pill--${meta.cls}">${meta.icon}${esc(meta.label)}</span>`;
+    const meta = availabilityMeta(status);
+    return `<span class="avail-pill avail-pill--${meta.cls}">${meta.icon}${esc(availabilityLabelFor(event, meta.label))}</span>`;
   }
 
-  function compactOfferWho(label) {
-    if (label === 'Kobiety') return '<span aria-hidden="true">K</span><span class="visually-hidden">Kobiety</span>';
-    if (label === 'Mężczyźni') return '<span aria-hidden="true">M</span><span class="visually-hidden">Mężczyźni</span>';
-    return esc(label || 'Bilety');
+  function shortWho(label) {
+    if (label === 'Kobiety') return 'K';
+    if (label === 'Mężczyźni') return 'M';
+    return label || 'Bilety';
   }
 
   function offerStatusShort(item) {
@@ -582,25 +585,38 @@
     return 'sprawdź dostępność u organizatora';
   }
 
-  function offerRowClass(item) {
-    if (item.status === 'available') return '';
-    if (item.status === 'waitlist') return 'offer-row--off';
-    return 'offer-row--unknown';
+  function availabilityBadge(event) {
+    const meta = availabilityMeta(event.availability);
+    const cls = event.availability === 'available' ? 'ok' : event.availability === 'soldout' ? 'bad' : 'warn';
+    return { cls, label: availabilityLabelFor(event, meta.label) };
   }
 
-  function offersHtml(event) {
-    if (!event.offers.length) {
-      return `<li class="offer-row offer-row--unknown"><span class="offer-who">Bilety</span><span class="offer-right"><span class="offer-slots">sprawdź</span></span></li>`;
+  /** Podsumowanie ceny do wiersza listy: główna kwota + dopisek (K/M, promocja itd.). */
+  function priceRowInfo(event) {
+    const view = priceView(event);
+    if (view.unknown) return { main: 'Sprawdź cenę', sub: 'u organizatora' };
+    if (view.free) return { main: 'Wstęp wolny', sub: view.sub };
+    const priced = (event.offers || []).filter((item) => item.price != null);
+    const same = priced.length > 0 && priced.every((item) => item.price === priced[0].price);
+    let sub = view.sub;
+    if (priced.length > 1 && !same) {
+      sub = priced.map((item) => `${shortWho(item.label)} ${formatPrice(item.price)}`).join(' · ');
+    } else if (view.fromLabel && priced.length <= 1) {
+      sub = event.local ? 'wg Twojego zgłoszenia' : 'cena zależy od płci';
     }
+    const main =
+      view.fromLabel && priced.length <= 1
+        ? `${formatPriceNumber(view.from)}–${formatPrice(view.to)}`
+        : `${view.fromLabel ? 'od ' : ''}${formatPrice(view.from)}`;
+    return { main, sub };
+  }
+
+  /** Podsumowanie dostępności do wiersza listy: np. „K: 4 wolne · M: lista rezerwowa”. */
+  function availabilityRowInfo(event) {
+    if (!event.offers.length) return 'sprawdź u organizatora';
     return event.offers
-      .map((item) => {
-        const price =
-          item.price != null
-            ? `<span class="offer-price">${esc(formatPrice(item.price))}</span><span class="offer-row__sep" aria-hidden="true">·</span>`
-            : '';
-        return `<li class="offer-row ${offerRowClass(item)}"><span class="offer-who">${compactOfferWho(item.label)}</span><span class="offer-right">${price}<span class="offer-slots">${esc(offerStatusShort(item))}</span></span></li>`;
-      })
-      .join('');
+      .map((item) => `${shortWho(item.label)}: ${offerStatusShort(item)}`)
+      .join(' · ');
   }
 
   function venueLine(event) {
@@ -625,81 +641,82 @@
      Karta wydarzenia
      ------------------------------------------------------------------------ */
 
+  const MONTHS_SHORT = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+
+  function capitalizeFirst(value) {
+    return value ? value.charAt(0).toUpperCase() + value.slice(1) : '';
+  }
+
   function renderCard(event, today) {
     const isSaved = favorites.has(String(event.id));
     const url = safeUrl(event.url);
     const cta = externalCtaLabel(event);
-    const view = priceView(event);
-    const whenLine = event.dateTBD
-      ? `<span class="meta-item">${ICONS.calendar}<span>Termin: ${esc(event.dateNote || 'wkrótce')}${
-          event.start ? ` · godz. ${esc(event.start)}` : ''
-        }</span></span>`
-      : `<span class="meta-item">${ICONS.clock}<span>${esc(timeRange(event))}</span></span><span class="meta-dot" aria-hidden="true"></span><span class="meta-age">${esc(event.ageLabel || 'bez widełek')}</span>`;
-    const sourceLabel = event.local ? 'Twoje zgłoszenie' : `Źródło: ${event.sourceName || 'organizator'}`;
+    const price = priceRowInfo(event);
+    const badge = availabilityBadge(event);
+    const organizer = event.local ? 'Twoje zgłoszenie' : event.organizer || event.sourceName || 'Organizator';
+    const dateInfo = event.date ? dateParts(event.date) : null;
+    const isToday = event.date === today;
+    const isTomorrow = event.date === addDays(today, 1);
+
+    const dateBadge = event.dateTBD
+      ? `<span class="date-badge date-badge--tbd">${ICONS.calendar}<span class="date-meta"><span class="date-month">termin</span><span class="date-weekday">nieogłoszony</span></span></span>`
+      : `<span class="date-badge"><span class="date-day">${dateInfo.day}</span><span class="date-meta"><span class="date-month">${MONTHS_SHORT[dateInfo.month - 1]}</span><span class="date-weekday">${isToday ? 'dziś' : isTomorrow ? 'jutro' : esc(dateInfo.weekday)}</span></span></span>`;
+
+    const whenText = event.dateTBD ? capitalizeFirst(event.dateNote || 'termin wkrótce') : timeRange(event);
+    const whenIcon = event.dateTBD ? ICONS.calendar : ICONS.clock;
+    const priceFreeClass = price.main === 'Wstęp wolny' ? ' deal-col__main--free' : '';
 
     return `
-      <article class="event-card${state.highlightId === String(event.id) ? ' is-new' : ''}" data-id="${esc(event.id)}" style="--source-color:${esc(event._sourceColor)}">
+      <article class="event-card${state.highlightId === String(event.id) ? ' is-new' : ''}" data-id="${esc(event.id)}">
         <div class="card-top">
-          <div class="card-tags">${tagsHtml(event, 4)}</div>
+          <div class="card-top__left">
+            ${dateBadge}
+            <div class="card-tags">${tagsHtml(event, 3)}</div>
+          </div>
           <button class="icon-btn fav-btn${isSaved ? ' is-active' : ''}" type="button" data-action="favorite" data-id="${esc(event.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Usuń z zapisanych' : 'Zapisz wydarzenie'}" title="${isSaved ? 'Usuń z zapisanych' : 'Zapisz na później'}">${ICONS.heart}</button>
         </div>
         <h3 class="card-title"><button class="title-link" type="button" data-action="open" data-id="${esc(event.id)}">${esc(event.title)}</button></h3>
         <div class="card-org">
-          <span class="source-mark" aria-hidden="true">${esc(event._monogram)}</span>
-          <span><strong>${esc(event.local ? 'Twoje zgłoszenie' : event.organizer || event.sourceName || 'Organizator')}</strong></span>
+          <span class="source-mark" style="--source-color:${esc(event._sourceColor)}" aria-hidden="true">${esc(event._monogram)}</span>
+          <span>${esc(organizer)}</span>
         </div>
         <div class="card-meta">
-          <div class="meta-line">${whenLine}</div>
-          <div class="meta-line"><span class="meta-item">${ICONS.pin}<span>${esc(venueLine(event))}</span></span></div>
+          <div class="card-meta__line"><span class="meta-item">${whenIcon}<span>${esc(whenText)}</span></span><span class="meta-dot" aria-hidden="true"></span><span class="nowrap">${esc(event.ageLabel || 'bez widełek')}</span></div>
+          <div class="card-meta__line"><span class="meta-item">${ICONS.pin}<span>${esc(venueLine(event))}</span></span></div>
         </div>
         <div class="card-deal">
-          <div class="deal-price-col">
-            <span class="deal-label">${priceLabel(view)}</span>
-            ${dealPriceHtml(event)}
-            <span class="deal-sub">${esc(view.sub)}</span>
+          <div class="deal-col">
+            <span class="deal-col__label">Cena</span>
+            <span class="deal-col__main${priceFreeClass}">${esc(price.main)}</span>
+            <span class="deal-col__sub">${esc(price.sub)}</span>
           </div>
-          <div class="deal-avail">
-            ${availPillHtml(event.availability, event)}
-            <ul class="offer-list" aria-label="Ceny i dostępność">
-              ${offersHtml(event)}
-            </ul>
+          <div class="deal-col">
+            <span class="deal-col__label">Miejsca</span>
+            <span class="badge badge--${badge.cls}">${esc(badge.label)}</span>
+            <span class="deal-col__sub">${esc(availabilityRowInfo(event))}</span>
           </div>
         </div>
         <div class="card-foot">
-          <span class="card-foot__source">${esc(sourceLabel)}</span>
-          <button class="btn btn--ghost" type="button" data-action="open" data-id="${esc(event.id)}">Szczegóły</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-action="open" data-id="${esc(event.id)}">Szczegóły</button>
           ${
             url && cta
-              ? `<a class="btn btn--ink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(cta)}${ICONS.arrowUpRight}</a>`
+              ? `<a class="btn btn--primary btn--sm card-cta" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(cta)}${ICONS.arrowUpRight}</a>`
               : ''
           }
         </div>
       </article>`;
   }
 
-  function dayGroupHtml(date, events) {
-    const p = dateParts(date);
-    const today = todayISO();
-    const tomorrow = addDays(today, 1);
-    const badge =
-      date === today
-        ? '<span class="day-badge">Dziś</span>'
-        : date === tomorrow
-          ? '<span class="day-badge day-badge--tomorrow">Jutro</span>'
-          : '';
+  function monthGroupHtml(ym, events) {
+    const [year, month] = ym.split('-');
+    const label = `${MONTHS_NOM[Number(month) - 1]} ${year}`;
     return `
-      <section class="day-group" aria-labelledby="day-${esc(date)}">
-        <div class="day-head">
-          <h3 class="day-date" id="day-${esc(date)}">
-            <span class="day-weekday">${esc(p.weekday)}</span>
-            <span class="day-day">${p.day}</span>
-            <span class="day-month">${esc(p.monthGen)} ${p.year}</span>
-          </h3>
-          ${badge}
-          <span class="day-rule" aria-hidden="true"></span>
-          <span class="day-count">${events.length} ${plural(events.length, 'wydarzenie', 'wydarzenia', 'wydarzeń')}</span>
+      <section class="month-group" aria-labelledby="month-${esc(ym)}">
+        <div class="month-head">
+          <h2 class="month-title" id="month-${esc(ym)}">${esc(label)}</h2>
+          <span class="month-count">${events.length} ${plural(events.length, 'wydarzenie', 'wydarzenia', 'wydarzeń')}</span>
         </div>
-        <div class="day-grid">${events.map((event) => renderCard(event, today)).join('')}</div>
+        <div class="event-grid">${events.map((event) => renderCard(event, todayISO())).join('')}</div>
       </section>`;
   }
 
@@ -737,8 +754,7 @@
     renderActiveFilters();
     syncControls();
     updateResultMeta(dated.length + tbd.length);
-    renderSpotlight(all, today);
-    updateHeroStats(all, today);
+    updateIntro(all, today);
     renderSources(all, today);
 
     if (state.highlightId) {
@@ -761,14 +777,17 @@
       empty.hidden = false;
       const hasSavedButEmpty = state.onlySaved && favorites.size === 0;
       if (hasSavedButEmpty) {
-        $('#empty-title').textContent = 'Nie masz jeszcze zapisanych wydarzeń';
-        $('#empty-text').textContent =
-          'Kliknij serduszko na dowolnej karcie, a wrócisz do niej jednym kliknięciem — nawet po zamknięciu przeglądarki.';
+        $('#empty-title').textContent = 'Brak zapisanych wydarzeń';
+        $('#empty-text').textContent = 'Kliknij serduszko przy wydarzeniu, żeby zapisać je na później.';
         $('#empty-reset').textContent = 'Pokaż wszystkie wydarzenia';
-      } else {
-        $('#empty-title').textContent = 'Nic nie znaleźliśmy';
+      } else if (state.availability !== 'all') {
+        $('#empty-title').textContent = 'Brak wolnych miejsc dla wybranej płci';
         $('#empty-text').textContent =
-          'Spróbuj poluzować filtry, zmienić wiek albo poszukać w całym kalendarzu. Nowe terminy pojawiają się tu po każdej aktualizacji.';
+          'Wśród wydarzeń spełniających pozostałe filtry nie ma teraz wolnych miejsc dla tej płci. Zmień dostępność na „wszystkie” albo poluzuj inne filtry.';
+        $('#empty-reset').textContent = 'Wyczyść filtry';
+      } else {
+        $('#empty-title').textContent = 'Brak wyników';
+        $('#empty-text').textContent = 'Zmień filtry albo wyczyść wszystko, żeby zobaczyć całą listę.';
         $('#empty-reset').textContent = 'Wyczyść filtry';
       }
       return;
@@ -778,19 +797,20 @@
 
     const groups = new Map();
     for (const event of dated) {
-      if (!groups.has(event.date)) groups.set(event.date, []);
-      groups.get(event.date).push(event);
+      const key = event.date.slice(0, 7);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(event);
     }
-    results.innerHTML = [...groups.entries()].map(([date, events]) => dayGroupHtml(date, events)).join('');
+    results.innerHTML = [...groups.entries()].map(([ym, events]) => monthGroupHtml(ym, events)).join('');
 
     if (tbd.length) {
       tbdWrap.innerHTML = `
         <section class="tbd-section" aria-labelledby="tbd-title">
           <div class="tbd-head">
-            <h3 id="tbd-title">Jeszcze bez dokładnej daty</h3>
-            <p>Organizator ogłosił termin tylko ogólnie — szczegóły potwierdź u niego.</p>
+            <h3 id="tbd-title">Bez potwierdzonej daty</h3>
+            <p>Termin nie został jeszcze ogłoszony — szczegóły potwierdź u organizatora.</p>
           </div>
-          <div class="day-grid">${tbd.map((event) => renderCard(event, today)).join('')}</div>
+          <div class="event-grid">${tbd.map((event) => renderCard(event, today)).join('')}</div>
         </section>`;
     } else {
       tbdWrap.innerHTML = '';
@@ -799,8 +819,7 @@
 
   function updateResultMeta(count) {
     const countEl = $('#results-count');
-    const tbdNote = count > 0 ? '' : '';
-    countEl.innerHTML = `Znaleziono <strong>${count}</strong> ${plural(count, 'wydarzenie', 'wydarzenia', 'wydarzeń')}${tbdNote}`;
+    countEl.innerHTML = `<strong>${count}</strong> ${plural(count, 'wydarzenie', 'wydarzenia', 'wydarzeń')}`;
     $('#saved-count').textContent = String(favorites.size);
   }
 
@@ -827,7 +846,7 @@
     if (state.type !== 'all') {
       list.push({ key: 'type', label: `Typ: ${TYPE_FILTERS.find((item) => item.id === state.type)?.label || state.type}` });
     }
-    if (state.onlyAvailable) list.push({ key: 'onlyAvailable', label: 'Tylko wolne miejsca' });
+    if (state.availability !== 'all') list.push({ key: 'availability', label: availabilityFilterLabel(state.availability) });
     if (state.onlySaved) list.push({ key: 'onlySaved', label: 'Tylko zapisane' });
     if (state.sourceId) {
       list.push({ key: 'sourceId', label: `Źródło: ${SOURCE_BY_ID[state.sourceId]?.name || state.sourceId}` });
@@ -858,7 +877,7 @@
     else if (key === 'datePreset') state.datePreset = 'all';
     else if (key === 'age') state.age = null;
     else if (key === 'type') state.type = 'all';
-    else if (key === 'onlyAvailable') state.onlyAvailable = false;
+    else if (key === 'availability') state.availability = 'all';
     else if (key === 'onlySaved') state.onlySaved = false;
     else if (key === 'sourceId') state.sourceId = null;
     render();
@@ -870,7 +889,7 @@
     state.age = null;
     state.type = 'all';
     state.sourceId = null;
-    state.onlyAvailable = false;
+    state.availability = 'all';
     state.onlySaved = false;
     render();
   }
@@ -880,13 +899,16 @@
     const date = $('#date-filter');
     const age = $('#age-filter');
     const sort = $('#sort-filter');
+    const availability = $('#availability-filter');
     if (search && search.value !== state.query) search.value = state.query;
     if (date && date.value !== state.datePreset) date.value = state.datePreset;
     if (age) age.value = state.age == null ? '' : String(state.age);
     if (sort) sort.value = state.sort;
-    const available = $('#available-toggle');
+    if (availability) {
+      availability.value = state.availability;
+      availability.classList.toggle('is-active', state.availability !== 'all');
+    }
     const saved = $('#saved-toggle');
-    if (available) available.setAttribute('aria-pressed', String(state.onlyAvailable));
     if (saved) saved.setAttribute('aria-pressed', String(state.onlySaved));
     const savedCount = $('#saved-count');
     if (savedCount) savedCount.textContent = String(favorites.size);
@@ -914,144 +936,50 @@
     $('#age-filter').innerHTML = `<option value="">Dowolny wiek</option>${ages}`;
   }
 
-  function renderTicker() {
-    const group = TICKER_ITEMS.map((item) => `<span>${esc(item)}</span>${ICONS.spark}`).join('');
-    // Trzy kopie – animacja przesuwa dokładnie o 1/3 szerokości.
-    $('#ticker-track').innerHTML = `<div class="ticker__group">${group}</div>`.repeat(3);
-  }
-
-  function spotlightOfferSummary(event) {
-    const parts = (event.offers || [])
-      .filter((item) => item.price != null)
-      .map((item) => {
-        const label = item.label === 'Kobiety' ? 'K' : item.label === 'Mężczyźni' ? 'M' : '';
-        return `${label ? `${label} ` : ''}${formatPrice(item.price)}`;
-      });
-    return parts.join(' · ');
-  }
-
-  function spotlightSlotsSummary(event) {
-    const parts = (event.offers || []).map((item) => {
-      const label = item.label === 'Kobiety' ? 'K' : item.label === 'Mężczyźni' ? 'M' : '';
-      if (item.status === 'available') {
-        const status = typeof item.slots === 'number' ? slotsShort(item.slots) : 'wolne';
-        return `${label ? `${label} ` : ''}${status}`;
-      }
-      return '';
-    });
-    return parts.filter(Boolean).join(' · ');
-  }
-
-  function renderSpotlight(all, today) {
-    const root = $('#spotlight');
-    if (!root) return;
-    const upcoming = all
-      .filter((event) => !event.dateTBD && event.date && event.date >= today)
-      .sort(compareSoon);
-    const withSlots = upcoming.filter((event) => event.availability === 'available');
-    const event = withSlots[0] || upcoming[0];
-    if (!event) {
-      root.innerHTML = `
-        <div class="spotlight__top"><span><span class="live-dot"></span>Na razie spokojnie</span>${ICONS.spark}</div>
-        <div class="spotlight__title" style="margin-top:18px">Brak nadchodzących terminów</div>
-        <p class="spotlight__meta" style="margin-top:8px">Zajrzyj do źródeł — nowe wydarzenia pojawiają się tam regularnie.</p>
-        <div class="spotlight__perf"></div>
-        <a class="btn btn--ink spotlight__cta" href="#zrodla">Zobacz źródła</a>`;
-      return;
-    }
-
-    const p = dateParts(event.date);
-    const isTopPick = event.availability === 'available';
-    const price = priceView(event);
-    const priceSummary = spotlightOfferSummary(event);
-    const slotsSummary = spotlightSlotsSummary(event);
-    const metaPin = /Lokalizacja podana/i.test(event.venue || '')
-      ? 'Lokalizacja podana wkrótce'
-      : venueLine(event);
-
-    root.innerHTML = `
-      <div class="spotlight__top">
-        <span><span class="live-dot"></span>${isTopPick ? 'Najbliższy wolny termin' : 'Najbliższy termin'}</span>
-        ${ICONS.spark}
-      </div>
-      <div class="spotlight__when">
-        <span class="spotlight__day">${p.day}</span>
-        <span class="spotlight__when-meta">
-          <span class="spotlight__month">${esc(p.monthGen)} ${p.year}</span>
-          <span class="spotlight__weekday">${esc(p.weekday)}, ${esc(event.start || 'godzina wkrótce')}</span>
-        </span>
-      </div>
-      <div class="spotlight__title">${esc(event.title)}</div>
-      <div class="spotlight__meta">
-        <span>${ICONS.pin}${esc(metaPin)}</span>
-        <span>${ICONS.users}${esc(event.ageLabel || 'bez widełek')}</span>
-      </div>
-      <div class="spotlight__deal">
-        <div class="spotlight__price">
-          <span class="deal-label">${priceLabel(price)}</span>
-          ${
-            price.unknown
-              ? '<strong style="font-size:20px">Sprawdź cenę</strong>'
-              : price.free
-                ? '<strong style="font-size:20px">Wstęp wolny</strong>'
-                : `<strong>${esc(formatPriceNumber(price.from))}<small>zł</small></strong>`
-          }
-          <span>${esc(price.free ? price.sub : priceSummary || price.sub)}</span>
-        </div>
-        <div class="spotlight__avail">
-          ${availPillHtml(event.availability, event)}
-          ${slotsSummary ? `<span class="spotlight__slots">${esc(slotsSummary)}</span>` : ''}
-        </div>
-      </div>
-      <div class="spotlight__perf"></div>
-      <button class="btn btn--ink spotlight__cta" type="button" data-action="open" data-id="${esc(event.id)}">Zobacz szczegóły ${ICONS.arrowRight}</button>
-      <p class="spotlight__note">Dane sprawdzone ${esc(formatActual(DATA.generatedAt))}</p>`;
-  }
-
-  function updateHeroStats(all, today) {
+  function updateIntro(all, today) {
     const future = all.filter((event) => (event.dateTBD ? true : event.date && event.date >= today));
     const dated = future.filter((event) => !event.dateTBD);
     const available = future.filter((event) => event.availability === 'available');
-    // „Ceny od” liczymy z płatnych, potwierdzonych terminów – darmowe Strefy Spotkań PicMe
-    // (bez potwierdzonej daty) nie zaburzają statystyki cen speed datingów.
     const prices = dated
       .map((event) => event.price?.from)
       .filter((price) => typeof price === 'number' && price > 0);
     const minPrice = prices.length ? Math.min(...prices) : null;
-
-    $('#stat-events').textContent = String(dated.length);
-    $('#stat-available').textContent = String(available.length);
-    $('#stat-price').textContent = minPrice != null ? `od ${formatPriceNumber(minPrice)} zł` : '—';
-
-    const counts = (DATA.sources || [])
-      .map((source) => ({ source, count: future.filter((event) => event.sourceId === source.id).length }))
-      .filter((item) => item.count > 0)
-      .sort((a, b) => b.count - a.count);
-    const stack = counts.slice(0, 5);
-    $('#hero-avatars').innerHTML = stack
-      .map(
-        ({ source }) =>
-          `<span class="avatar-stack__item" style="--source-color:${esc(source.color)}" title="${esc(source.name)}">${esc(source.monogram)}</span>`,
-      )
-      .join('');
-    const names = counts.slice(0, 3).map(({ source }) => source.name);
-    if (names.length) {
-      const rest = counts.length - names.length;
-      $('#hero-proof-text').innerHTML = `W jednym kalendarzu: <strong>${esc(names.join(', '))}</strong>${
-        rest > 0 ? ` i ${rest} więcej` : ''
-      }.`;
+    const sourceCount = (DATA.sources || []).length;
+    const stats = $('#intro-stats');
+    if (stats) {
+      stats.innerHTML = `
+        <div class="stat-cell">
+          <span class="stat-value">${future.length}</span>
+          <span class="stat-label">${plural(future.length, 'ogłoszenie', 'ogłoszenia', 'ogłoszeń')}</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value">${available.length}</span>
+          <span class="stat-label">z wolnymi miejscami</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value stat-value--accent">${minPrice != null ? `od ${esc(formatPriceNumber(minPrice))} zł` : '—'}</span>
+          <span class="stat-label">ceny od</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value">${sourceCount}</span>
+          <span class="stat-label">${plural(sourceCount, 'źródło', 'źródła', 'źródeł')}</span>
+        </div>`;
     }
 
-    $('#updated-at').textContent = formatActual(DATA.generatedAt);
-    $('#footer-updated').textContent = formatActual(DATA.generatedAt);
+    const updatedAt = $('#updated-at');
+    if (updatedAt) updatedAt.textContent = formatActual(DATA.generatedAt);
+    const footerUpdated = $('#footer-updated');
+    if (footerUpdated) footerUpdated.textContent = formatActual(DATA.generatedAt);
 
     const ageDays = (Date.now() - new Date(DATA.generatedAt).getTime()) / 86400000;
     const stale = $('#stale-banner');
-    if (Number.isFinite(ageDays) && ageDays > 2.5) {
-      stale.hidden = false;
-      $('#stale-text').textContent = `Ostatnia aktualizacja: ${formatActual(DATA.generatedAt)}. Organizatorzy mogli zmienić terminy, ceny lub dostępność — potwierdź je w źródle.`;
-    } else {
-      stale.hidden = true;
+    if (stale) {
+      if (Number.isFinite(ageDays) && ageDays > 2.5) {
+        stale.hidden = false;
+        $('#stale-text').textContent = `Ostatnia aktualizacja: ${formatActual(DATA.generatedAt)}. Organizatorzy mogli zmienić terminy, ceny lub dostępność — potwierdź je w źródle.`;
+      } else {
+        stale.hidden = true;
+      }
     }
   }
 
@@ -1060,43 +988,25 @@
     if (!wrap) return;
     const future = all.filter((event) => (event.dateTBD ? true : event.date && event.date >= today));
 
-    const cards = (DATA.sources || []).map((source) => {
-      const count = future.filter((event) => event.sourceId === source.id).length;
-      const active = state.sourceId === source.id;
-      return `
-        <article class="source-card" style="--source-color:${esc(source.color)}">
-          <div class="source-card__top">
-            <span class="source-card__mark" aria-hidden="true">${esc(source.monogram)}</span>
-            <span class="source-card__count">${count} ${plural(count, 'termin', 'terminy', 'terminów')}</span>
-          </div>
-          <h3>${esc(source.name)}</h3>
-          <p>${esc(source.blurb)}</p>
-          <button class="source-card__filter" type="button" data-action="filter-source" data-source="${esc(source.id)}" ${count === 0 ? 'disabled' : ''}>
-            <span>${active ? 'Pokaż wszystkie źródła' : count === 0 ? 'Brak nadchodzących terminów' : 'Pokaż tylko to źródło'}</span>
-            ${ICONS.arrowRight}
-          </button>
-          <div class="source-card__links">
-            <a href="${esc(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">Strona źródła</a>
-            ${source.facebook ? `<a href="${esc(safeUrl(source.facebook))}" target="_blank" rel="noopener noreferrer">Facebook</a>` : ''}
-          </div>
-        </article>`;
-    });
-
-    cards.push(`
-      <article class="source-card source-card--fb" style="--source-color:#2749d8">
-        <div class="source-card__top">
-          <span class="source-card__mark" aria-hidden="true">${ICONS.facebook}</span>
-          <span class="source-card__count">Twoje znaleziska</span>
-        </div>
-        <h3>Facebook</h3>
-        <p>Wydarzenia z FB prowadzą zwykle do stron organizatorów, więc nie dublujemy ich w kalendarzu. Coś spoza listy? Dopisz to lokalnie — z ceną i dostępnością.</p>
-        <button class="source-card__filter" type="button" data-action="add-event">
-          <span>Dodaj wydarzenie z FB</span>
-          ${ICONS.plus}
-        </button>
-      </article>`);
-
-    wrap.innerHTML = cards.join('');
+    wrap.innerHTML = (DATA.sources || [])
+      .map((source) => {
+        const count = future.filter((event) => event.sourceId === source.id).length;
+        const active = state.sourceId === source.id;
+        return `
+          <article class="source-item${active ? ' is-active' : ''}" style="--source-color:${esc(source.color)}">
+            <div class="source-item__top">
+              <span class="source-item__mark" aria-hidden="true">${esc(source.monogram)}</span>
+              <span class="source-item__count">${count} ${plural(count, 'termin', 'terminy', 'terminów')}</span>
+            </div>
+            <h3>${esc(source.name)}</h3>
+            <div class="source-item__links">
+              <button class="link-btn" type="button" data-action="filter-source" data-source="${esc(source.id)}" ${count === 0 ? 'disabled' : ''}>${active ? 'Wszystkie źródła' : 'Pokaż wydarzenia'}</button>
+              <a href="${esc(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">Strona ↗</a>
+              ${source.facebook ? `<a href="${esc(safeUrl(source.facebook))}" target="_blank" rel="noopener noreferrer">Facebook ↗</a>` : ''}
+            </div>
+          </article>`;
+      })
+      .join('');
   }
 
   /* ------------------------------------------------------------------------
@@ -1139,7 +1049,7 @@
     state.datePreset = 'all';
     state.age = null;
     state.type = 'all';
-    state.onlyAvailable = false;
+    state.availability = 'all';
     state.onlySaved = false;
     render();
     $('#wydarzenia').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1248,16 +1158,16 @@
 
     const sourceBlock = isLocal
       ? `<div class="drawer-source">
-          <strong>Twoje lokalne wydarzenie.</strong> Zapisane tylko w tej przeglądarce — nie pochodzi z automatycznej aktualizacji. Ceny i dostępność wpisujesz na podstawie ogłoszenia, więc potwierdź je u organizatora.
+          <strong>Twoje lokalne wydarzenie.</strong> Zapisane tylko w tej przeglądarce. Ceny i dostępność potwierdź u organizatora.
           <div class="drawer-source__links">
-            <button type="button" data-action="edit-local" data-id="${esc(event.id)}">Edytuj wydarzenie</button>
-            <button type="button" class="danger-link" data-action="delete-local" data-id="${esc(event.id)}">Usuń wydarzenie</button>
+            <button type="button" data-action="edit-local" data-id="${esc(event.id)}">Edytuj</button>
+            <button type="button" class="danger-link" data-action="delete-local" data-id="${esc(event.id)}">Usuń</button>
           </div>
         </div>`
       : `<div class="drawer-source">
-          <strong>${esc(source?.name || event.sourceName || 'Źródło')}.</strong> Dane pobrane automatycznie ze strony organizatora. Ceny i wolne miejsca mogą się zmienić — potwierdź je przed zapisem.
+          <strong>Źródło: ${esc(source?.name || event.sourceName || 'organizator')}.</strong> Dane pobrane automatycznie. Ceny i dostępność potwierdź przed zapisem.
           <div class="drawer-source__links">
-            ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Zobacz ogłoszenie w źródle ↗</a>` : ''}
+            ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Ogłoszenie w źródle ↗</a>` : ''}
             ${source?.facebook ? `<a href="${esc(safeUrl(source.facebook))}" target="_blank" rel="noopener noreferrer">Facebook organizatora ↗</a>` : ''}
           </div>
         </div>`;
@@ -1326,7 +1236,7 @@
         <div class="drawer__foot">
           ${
             url && cta
-              ? `<a class="btn btn--ink btn--primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(isLocal ? cta : event.availability === 'available' ? 'Zapisz się u organizatora' : cta)}${ICONS.arrowUpRight}</a>`
+              ? `<a class="btn btn--primary btn--primary-main" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(isLocal ? cta : event.availability === 'available' ? 'Zapisz się u organizatora' : cta)}${ICONS.arrowUpRight}</a>`
               : ''
           }
           ${dateKnown && event.start ? `<button class="btn btn--ghost" type="button" data-action="ics" data-id="${esc(event.id)}">${ICONS.calendar}Do kalendarza</button>` : ''}
@@ -1491,7 +1401,7 @@
         <div class="modal__head">
           <div>
             <h2 id="modal-title">${existing ? 'Edytuj wydarzenie' : 'Dodaj wydarzenie'}</h2>
-            <p>Znalazłeś coś na Facebooku albo gdzie indziej? Dopisz to do listy. Zapisze się tylko w tej przeglądarce (localStorage) — bez wysyłania gdziekolwiek.</p>
+            <p>Dodaj wydarzenie z Facebooka lub innej strony. Zapisze się tylko w tej przeglądarce.</p>
           </div>
           <button class="icon-btn" type="button" data-action="close-modal" aria-label="Zamknij formularz">${ICONS.close}</button>
         </div>
@@ -1571,7 +1481,7 @@
           ${existing ? `<button class="btn btn--danger btn--small" type="button" data-action="delete-local" data-id="${esc(existing.id)}">Usuń</button>` : '<span></span>'}
           <div class="modal__foot-right">
             <button class="btn btn--ghost" type="button" data-action="close-modal">Anuluj</button>
-            <button class="btn btn--coral" type="submit" form="local-event-form">${existing ? 'Zapisz zmiany' : 'Dodaj wydarzenie'}</button>
+            <button class="btn btn--primary" type="submit" form="local-event-form">${existing ? 'Zapisz zmiany' : 'Dodaj wydarzenie'}</button>
           </div>
         </div>
       </div>`;
@@ -1716,7 +1626,7 @@
     state.age = null;
     state.type = 'all';
     state.sourceId = null;
-    state.onlyAvailable = false;
+    state.availability = 'all';
     state.onlySaved = false;
     state.highlightId = event.id;
     render();
@@ -1776,8 +1686,8 @@
       state.sort = event.target.value;
       render();
     });
-    $('#available-toggle').addEventListener('click', () => {
-      state.onlyAvailable = !state.onlyAvailable;
+    $('#availability-filter').addEventListener('change', (event) => {
+      state.availability = event.target.value;
       render();
     });
     $('#saved-toggle').addEventListener('click', () => {
@@ -1893,7 +1803,6 @@
       return;
     }
     buildFilterOptions();
-    renderTicker();
     bindEvents();
     render();
     syncHash();
