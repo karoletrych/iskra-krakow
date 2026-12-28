@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:48:54.947Z",
+  "generatedAt": "2026-12-28T14:31:50.631Z",
   "city": "Kraków",
   "sources": [
     {
@@ -85,57 +85,6 @@
   ],
   "events": [
     {
-      "id": "minirandki-szybkie-randki-03-kr-2026-12-27",
-      "sourceId": "minirandki",
-      "sourceName": "MiniRandki.pl",
-      "organizer": "MiniRandki.pl",
-      "title": "Speed Dating 20–29 lat",
-      "url": "https://minirandki.pl/event/szybkie-randki-03-kr/?event_date=2026-12-27",
-      "date": "2026-12-27",
-      "dateNote": null,
-      "preliminaryDate": null,
-      "dateTBD": false,
-      "start": "19:30",
-      "end": "21:30",
-      "endApprox": true,
-      "venue": "MyPub Bracka",
-      "address": "ul. Bracka 3-5/7, Kraków",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MyPub%20Bracka%2C%20ul.%20Bracka%203-5%2F7%2C%20Krak%C3%B3w",
-      "ageMin": 20,
-      "ageMax": 29,
-      "ageLabel": "20–29 lat",
-      "language": "pl",
-      "categories": [
-        "speed"
-      ],
-      "badges": [],
-      "offers": [
-        {
-          "label": "Kobiety",
-          "price": 9.9,
-          "regularPrice": 40,
-          "status": "waitlist",
-          "slots": null
-        },
-        {
-          "label": "Mężczyźni",
-          "price": 129.9,
-          "regularPrice": 140,
-          "status": "waitlist",
-          "slots": null
-        }
-      ],
-      "price": {
-        "from": 9.9,
-        "to": 129.9,
-        "note": null
-      },
-      "availability": "soldout",
-      "availabilityLabel": null,
-      "description": "Szybkie randki w Krakowie dla singli w wieku 20–29 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
-      "sourceCheckedAt": null
-    },
-    {
       "id": "minirandki-speed-dating-20-kr-2026-12-29",
       "sourceId": "minirandki",
       "sourceName": "MiniRandki.pl",
@@ -219,22 +168,22 @@
       "offers": [
         {
           "label": "Kobiety",
-          "price": 69.9,
+          "price": 39.9,
           "regularPrice": 80,
           "status": "available",
           "slots": null
         },
         {
           "label": "Mężczyźni",
-          "price": 29.9,
+          "price": 49.9,
           "regularPrice": 80,
           "status": "available",
           "slots": null
         }
       ],
       "price": {
-        "from": 29.9,
-        "to": 69.9,
+        "from": 39.9,
+        "to": 49.9,
         "note": null
       },
       "availability": "available",
@@ -271,22 +220,22 @@
       "offers": [
         {
           "label": "Kobiety",
-          "price": 34.9,
+          "price": 29.9,
           "regularPrice": 60,
           "status": "available",
           "slots": null
         },
         {
           "label": "Mężczyźni",
-          "price": 44.9,
+          "price": 34.9,
           "regularPrice": 60,
           "status": "available",
           "slots": null
         }
       ],
       "price": {
-        "from": 34.9,
-        "to": 44.9,
+        "from": 29.9,
+        "to": 34.9,
         "note": null
       },
       "availability": "available",
@@ -500,112 +449,6 @@
       "availability": "available",
       "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 20–29 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
-      "sourceCheckedAt": null
-    },
-    {
-      "id": "fantastic-noworoczne-randki-40-55-lat-2027-01-09",
-      "sourceId": "fantastic",
-      "sourceName": "Randki Fantastic",
-      "organizer": "Randki Fantastic",
-      "title": "Noworoczne Randki 40–55 lat",
-      "url": "https://randki.fantastic.com.pl/speed-dating-krakow/",
-      "date": "2027-01-09",
-      "dateNote": null,
-      "preliminaryDate": null,
-      "dateTBD": false,
-      "start": "18:30",
-      "end": null,
-      "endApprox": false,
-      "venue": "Klub Prominent",
-      "address": "ul. Kamienna 17, Kraków",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Klub%20Prominent%2C%20ul.%20Kamienna%2017%2C%20Krak%C3%B3w",
-      "ageMin": 40,
-      "ageMax": 55,
-      "ageLabel": "40–55 lat",
-      "language": "pl",
-      "categories": [
-        "speed"
-      ],
-      "badges": [
-        "Szybkie randki + impreza"
-      ],
-      "offers": [
-        {
-          "label": "Kobiety",
-          "price": 69,
-          "regularPrice": null,
-          "status": "unknown",
-          "slots": null
-        },
-        {
-          "label": "Mężczyźni",
-          "price": 69,
-          "regularPrice": null,
-          "status": "unknown",
-          "slots": null
-        }
-      ],
-      "price": {
-        "from": 69,
-        "to": 69,
-        "note": null
-      },
-      "availability": "unknown",
-      "availabilityLabel": null,
-      "description": "Szybkie randki w klubie Prominent, po których zaczyna się część imprezowa. Rozmowy trwają ok. 5–7 minut, a następnego dnia organizatorzy przekazują kontakty do osób, które zaznaczyły się wzajemnie. Zapisy przez formularz lub telefonicznie: 668 122 170 / 505 692 425.",
-      "sourceCheckedAt": null
-    },
-    {
-      "id": "fantastic-noworoczne-randki-55-2027-01-10",
-      "sourceId": "fantastic",
-      "sourceName": "Randki Fantastic",
-      "organizer": "Randki Fantastic",
-      "title": "Noworoczne Randki 55+",
-      "url": "https://randki.fantastic.com.pl/speed-dating-krakow/",
-      "date": "2027-01-10",
-      "dateNote": null,
-      "preliminaryDate": null,
-      "dateTBD": false,
-      "start": "16:30",
-      "end": null,
-      "endApprox": false,
-      "venue": "Klub Prominent",
-      "address": "ul. Kamienna 17, Kraków",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Klub%20Prominent%2C%20ul.%20Kamienna%2017%2C%20Krak%C3%B3w",
-      "ageMin": 55,
-      "ageMax": null,
-      "ageLabel": "55+",
-      "language": "pl",
-      "categories": [
-        "speed"
-      ],
-      "badges": [
-        "Szybkie randki + impreza"
-      ],
-      "offers": [
-        {
-          "label": "Kobiety",
-          "price": 69,
-          "regularPrice": null,
-          "status": "unknown",
-          "slots": null
-        },
-        {
-          "label": "Mężczyźni",
-          "price": 69,
-          "regularPrice": null,
-          "status": "unknown",
-          "slots": null
-        }
-      ],
-      "price": {
-        "from": 69,
-        "to": 69,
-        "note": null
-      },
-      "availability": "unknown",
-      "availabilityLabel": null,
-      "description": "Szybkie randki w klubie Prominent, po których zaczyna się część imprezowa. Rozmowy trwają ok. 5–7 minut, a następnego dnia organizatorzy przekazują kontakty do osób, które zaznaczyły się wzajemnie. Zapisy przez formularz lub telefonicznie: 668 122 170 / 505 692 425.",
       "sourceCheckedAt": null
     },
     {
@@ -1082,6 +925,59 @@
       "sourceCheckedAt": null
     },
     {
+      "id": "fantastic-noworoczne-randki-40-55-lat-2027-01-16",
+      "sourceId": "fantastic",
+      "sourceName": "Randki Fantastic",
+      "organizer": "Randki Fantastic",
+      "title": "Noworoczne Randki 40–55 lat",
+      "url": "https://randki.fantastic.com.pl/speed-dating-krakow/",
+      "date": "2027-01-16",
+      "dateNote": null,
+      "preliminaryDate": null,
+      "dateTBD": false,
+      "start": "18:30",
+      "end": null,
+      "endApprox": false,
+      "venue": "Klub Prominent",
+      "address": "ul. Kamienna 17, Kraków",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Klub%20Prominent%2C%20ul.%20Kamienna%2017%2C%20Krak%C3%B3w",
+      "ageMin": 40,
+      "ageMax": 55,
+      "ageLabel": "40–55 lat",
+      "language": "pl",
+      "categories": [
+        "speed"
+      ],
+      "badges": [
+        "Szybkie randki + impreza"
+      ],
+      "offers": [
+        {
+          "label": "Kobiety",
+          "price": 69,
+          "regularPrice": null,
+          "status": "unknown",
+          "slots": null
+        },
+        {
+          "label": "Mężczyźni",
+          "price": 69,
+          "regularPrice": null,
+          "status": "unknown",
+          "slots": null
+        }
+      ],
+      "price": {
+        "from": 69,
+        "to": 69,
+        "note": null
+      },
+      "availability": "unknown",
+      "availabilityLabel": null,
+      "description": "Szybkie randki w klubie Prominent, po których zaczyna się część imprezowa. Rozmowy trwają ok. 5–7 minut, a następnego dnia organizatorzy przekazują kontakty do osób, które zaznaczyły się wzajemnie. Zapisy przez formularz lub telefonicznie: 668 122 170 / 505 692 425.",
+      "sourceCheckedAt": null
+    },
+    {
       "id": "speeddates-mega-speed-dating-w-krakowie-2027-01-17",
       "sourceId": "speeddates",
       "sourceName": "Speed-Dates.pl",
@@ -1115,7 +1011,7 @@
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 4
+          "slots": 2
         },
         {
           "label": "Mężczyźni",
@@ -1133,6 +1029,59 @@
       "availability": "available",
       "availabilityLabel": null,
       "description": "Speed dating dla grupy 32-45 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór. To duża edycja: na parkiecie jest 50 osób lub więcej, więc rozmów jest naprawdę sporo.",
+      "sourceCheckedAt": null
+    },
+    {
+      "id": "fantastic-noworoczne-randki-55-2027-01-17",
+      "sourceId": "fantastic",
+      "sourceName": "Randki Fantastic",
+      "organizer": "Randki Fantastic",
+      "title": "Noworoczne Randki 55+",
+      "url": "https://randki.fantastic.com.pl/speed-dating-krakow/",
+      "date": "2027-01-17",
+      "dateNote": null,
+      "preliminaryDate": null,
+      "dateTBD": false,
+      "start": "16:30",
+      "end": null,
+      "endApprox": false,
+      "venue": "Klub Prominent",
+      "address": "ul. Kamienna 17, Kraków",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Klub%20Prominent%2C%20ul.%20Kamienna%2017%2C%20Krak%C3%B3w",
+      "ageMin": 55,
+      "ageMax": null,
+      "ageLabel": "55+",
+      "language": "pl",
+      "categories": [
+        "speed"
+      ],
+      "badges": [
+        "Szybkie randki + impreza"
+      ],
+      "offers": [
+        {
+          "label": "Kobiety",
+          "price": 69,
+          "regularPrice": null,
+          "status": "unknown",
+          "slots": null
+        },
+        {
+          "label": "Mężczyźni",
+          "price": 69,
+          "regularPrice": null,
+          "status": "unknown",
+          "slots": null
+        }
+      ],
+      "price": {
+        "from": 69,
+        "to": 69,
+        "note": null
+      },
+      "availability": "unknown",
+      "availabilityLabel": null,
+      "description": "Szybkie randki w klubie Prominent, po których zaczyna się część imprezowa. Rozmowy trwają ok. 5–7 minut, a następnego dnia organizatorzy przekazują kontakty do osób, które zaznaczyły się wzajemnie. Zapisy przez formularz lub telefonicznie: 668 122 170 / 505 692 425.",
       "sourceCheckedAt": null
     },
     {
@@ -1327,7 +1276,7 @@
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 15
+          "slots": 12
         },
         {
           "label": "Mężczyźni",
@@ -1540,7 +1489,7 @@
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 2
+          "slots": 1
         },
         {
           "label": "Mężczyźni",
@@ -1603,7 +1552,7 @@
           "price": 69,
           "regularPrice": 79,
           "status": "available",
-          "slots": 5
+          "slots": 4
         }
       ],
       "price": {
@@ -2341,6 +2290,110 @@
       "availability": "available",
       "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 25–37 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "sourceCheckedAt": null
+    },
+    {
+      "id": "minirandki-szybkie-randki-03-kr-2027-02-20",
+      "sourceId": "minirandki",
+      "sourceName": "MiniRandki.pl",
+      "organizer": "MiniRandki.pl",
+      "title": "Speed Dating 20–29 lat",
+      "url": "https://minirandki.pl/event/szybkie-randki-03-kr/?event_date=2027-02-20",
+      "date": "2027-02-20",
+      "dateNote": null,
+      "preliminaryDate": null,
+      "dateTBD": false,
+      "start": "18:00",
+      "end": "20:00",
+      "endApprox": true,
+      "venue": "MyPub Bracka",
+      "address": "ul. Bracka 3-5/7, Kraków",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MyPub%20Bracka%2C%20ul.%20Bracka%203-5%2F7%2C%20Krak%C3%B3w",
+      "ageMin": 20,
+      "ageMax": 29,
+      "ageLabel": "20–29 lat",
+      "language": "pl",
+      "categories": [
+        "speed",
+        "promo"
+      ],
+      "badges": [],
+      "offers": [
+        {
+          "label": "Kobiety",
+          "price": 9.9,
+          "regularPrice": 40,
+          "status": "available",
+          "slots": null
+        },
+        {
+          "label": "Mężczyźni",
+          "price": 129.9,
+          "regularPrice": 140,
+          "status": "available",
+          "slots": null
+        }
+      ],
+      "price": {
+        "from": 9.9,
+        "to": 129.9,
+        "note": null
+      },
+      "availability": "available",
+      "availabilityLabel": null,
+      "description": "Szybkie randki w Krakowie dla singli w wieku 20–29 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "sourceCheckedAt": null
+    },
+    {
+      "id": "minirandki-speed-dating-12-kr-2027-02-21",
+      "sourceId": "minirandki",
+      "sourceName": "MiniRandki.pl",
+      "organizer": "MiniRandki.pl",
+      "title": "Speed Dating 31–43 lat",
+      "url": "https://minirandki.pl/event/speed-dating-12-kr/?event_date=2027-02-21",
+      "date": "2027-02-21",
+      "dateNote": null,
+      "preliminaryDate": null,
+      "dateTBD": false,
+      "start": "18:00",
+      "end": "20:00",
+      "endApprox": true,
+      "venue": "Classic Rock Club",
+      "address": "ul. Rajska 24, Kraków",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Classic%20Rock%20Club%2C%20ul.%20Rajska%2024%2C%20Krak%C3%B3w",
+      "ageMin": 31,
+      "ageMax": 43,
+      "ageLabel": "31–43 lat",
+      "language": "pl",
+      "categories": [
+        "speed",
+        "promo"
+      ],
+      "badges": [],
+      "offers": [
+        {
+          "label": "Kobiety",
+          "price": 29.9,
+          "regularPrice": 50,
+          "status": "available",
+          "slots": null
+        },
+        {
+          "label": "Mężczyźni",
+          "price": 89.9,
+          "regularPrice": 110,
+          "status": "available",
+          "slots": null
+        }
+      ],
+      "price": {
+        "from": 29.9,
+        "to": 89.9,
+        "note": null
+      },
+      "availability": "available",
+      "availabilityLabel": null,
+      "description": "Szybkie randki w Krakowie dla singli w wieku 31–43 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
     {
