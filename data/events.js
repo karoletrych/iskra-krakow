@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2026-12-28T14:31:50.631Z",
+  "generatedAt": "2026-12-29T00:14:41.879Z",
   "city": "Kraków",
   "sources": [
     {
@@ -169,7 +169,7 @@ window.ISKRA_DATA = {
       "offers": [
         {
           "label": "Kobiety",
-          "price": 39.9,
+          "price": 69.9,
           "regularPrice": 80,
           "status": "available",
           "slots": null
@@ -183,8 +183,8 @@ window.ISKRA_DATA = {
         }
       ],
       "price": {
-        "from": 39.9,
-        "to": 49.9,
+        "from": 49.9,
+        "to": 69.9,
         "note": null
       },
       "availability": "available",
@@ -546,7 +546,7 @@ window.ISKRA_DATA = {
           "price": 69,
           "regularPrice": 79,
           "status": "available",
-          "slots": 4
+          "slots": 3
         }
       ],
       "price": {
@@ -802,14 +802,14 @@ window.ISKRA_DATA = {
         },
         {
           "label": "Mężczyźni",
-          "price": 29.9,
+          "price": 59.9,
           "regularPrice": 80,
           "status": "available",
           "slots": null
         }
       ],
       "price": {
-        "from": 29.9,
+        "from": 59.9,
         "to": 69.9,
         "note": null
       },
@@ -1012,14 +1012,14 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 2
+          "slots": 4
         },
         {
           "label": "Mężczyźni",
           "price": 39.9,
           "regularPrice": null,
-          "status": "waitlist",
-          "slots": 0
+          "status": "available",
+          "slots": 4
         }
       ],
       "price": {
@@ -1490,14 +1490,14 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 1
+          "slots": 3
         },
         {
           "label": "Mężczyźni",
           "price": 39.9,
           "regularPrice": null,
-          "status": "waitlist",
-          "slots": 0
+          "status": "available",
+          "slots": 3
         }
       ],
       "price": {
