@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2026-12-29T00:14:41.879Z",
+  "generatedAt": "2026-12-29T13:41:33.570Z",
   "city": "Kraków",
   "sources": [
     {
@@ -108,8 +108,7 @@ window.ISKRA_DATA = {
       "language": "en",
       "categories": [
         "speed",
-        "english",
-        "promo"
+        "english"
       ],
       "badges": [
         "English"
@@ -119,14 +118,14 @@ window.ISKRA_DATA = {
           "label": "Kobiety",
           "price": 19.9,
           "regularPrice": 50,
-          "status": "available",
+          "status": "waitlist",
           "slots": null
         },
         {
           "label": "Mężczyźni",
           "price": 59.9,
           "regularPrice": 80,
-          "status": "available",
+          "status": "waitlist",
           "slots": null
         }
       ],
@@ -135,7 +134,7 @@ window.ISKRA_DATA = {
         "to": 59.9,
         "note": null
       },
-      "availability": "available",
+      "availability": "soldout",
       "availabilityLabel": null,
       "description": "English Speed Dating in Kraków for singles aged 32–44. You will meet around a dozen new people in short 5–7 minute conversations; if the spark is mutual, you get each other's contact details. The event is conducted in English.",
       "sourceCheckedAt": null
@@ -162,8 +161,7 @@ window.ISKRA_DATA = {
       "ageLabel": "45+",
       "language": "pl",
       "categories": [
-        "speed",
-        "promo"
+        "speed"
       ],
       "badges": [],
       "offers": [
@@ -171,14 +169,14 @@ window.ISKRA_DATA = {
           "label": "Kobiety",
           "price": 69.9,
           "regularPrice": 80,
-          "status": "available",
+          "status": "waitlist",
           "slots": null
         },
         {
           "label": "Mężczyźni",
           "price": 49.9,
           "regularPrice": 80,
-          "status": "available",
+          "status": "waitlist",
           "slots": null
         }
       ],
@@ -187,7 +185,7 @@ window.ISKRA_DATA = {
         "to": 69.9,
         "note": null
       },
-      "availability": "available",
+      "availability": "soldout",
       "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 45+ lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
@@ -221,22 +219,22 @@ window.ISKRA_DATA = {
       "offers": [
         {
           "label": "Kobiety",
-          "price": 29.9,
+          "price": 19.9,
           "regularPrice": 60,
           "status": "available",
           "slots": null
         },
         {
           "label": "Mężczyźni",
-          "price": 34.9,
+          "price": 39.9,
           "regularPrice": 60,
           "status": "available",
           "slots": null
         }
       ],
       "price": {
-        "from": 29.9,
-        "to": 34.9,
+        "from": 19.9,
+        "to": 39.9,
         "note": null
       },
       "availability": "available",
@@ -823,7 +821,7 @@ window.ISKRA_DATA = {
       "sourceId": "minirandki",
       "sourceName": "MiniRandki.pl",
       "organizer": "MiniRandki.pl",
-      "title": "Speed Dating 36–49 lat",
+      "title": "Speed Dating 37–49 lat",
       "url": "https://minirandki.pl/event/speed-dating-09-kr/?event_date=2027-01-16",
       "date": "2027-01-16",
       "dateNote": null,
@@ -835,9 +833,9 @@ window.ISKRA_DATA = {
       "venue": "Bikershot Pub",
       "address": "ul. Czarnowiejska 6, Kraków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bikershot%20Pub%2C%20ul.%20Czarnowiejska%206%2C%20Krak%C3%B3w",
-      "ageMin": 36,
+      "ageMin": 37,
       "ageMax": 49,
-      "ageLabel": "36–49 lat",
+      "ageLabel": "37–49 lat",
       "language": "pl",
       "categories": [
         "speed",
@@ -867,7 +865,7 @@ window.ISKRA_DATA = {
       },
       "availability": "available",
       "availabilityLabel": null,
-      "description": "Szybkie randki w Krakowie dla singli w wieku 36–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "description": "Szybkie randki w Krakowie dla singli w wieku 37–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
     {
@@ -1597,7 +1595,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 14
+          "slots": 13
         },
         {
           "label": "Mężczyźni",
@@ -1729,7 +1727,7 @@ window.ISKRA_DATA = {
       "sourceId": "minirandki",
       "sourceName": "MiniRandki.pl",
       "organizer": "MiniRandki.pl",
-      "title": "Speed Dating 37–49 lat",
+      "title": "Speed Dating 38–49 lat",
       "url": "https://minirandki.pl/event/speed-dating-15-kr/?event_date=2027-01-30",
       "date": "2027-01-30",
       "dateNote": null,
@@ -1741,9 +1739,9 @@ window.ISKRA_DATA = {
       "venue": "Bikershot Pub",
       "address": "ul. Czarnowiejska 6, Kraków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bikershot%20Pub%2C%20ul.%20Czarnowiejska%206%2C%20Krak%C3%B3w",
-      "ageMin": 37,
+      "ageMin": 38,
       "ageMax": 49,
-      "ageLabel": "37–49 lat",
+      "ageLabel": "38–49 lat",
       "language": "pl",
       "categories": [
         "speed",
@@ -1773,7 +1771,7 @@ window.ISKRA_DATA = {
       },
       "availability": "available",
       "availabilityLabel": null,
-      "description": "Szybkie randki w Krakowie dla singli w wieku 37–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "description": "Szybkie randki w Krakowie dla singli w wieku 38–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
     {
@@ -2194,7 +2192,7 @@ window.ISKRA_DATA = {
       "sourceId": "minirandki",
       "sourceName": "MiniRandki.pl",
       "organizer": "MiniRandki.pl",
-      "title": "Speed Dating 36–49 lat",
+      "title": "Speed Dating 37–49 lat",
       "url": "https://minirandki.pl/event/speed-dating-07-kr/?event_date=2027-02-13",
       "date": "2027-02-13",
       "dateNote": null,
@@ -2206,9 +2204,9 @@ window.ISKRA_DATA = {
       "venue": "Bikershot Pub",
       "address": "ul. Czarnowiejska 6, Kraków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bikershot%20Pub%2C%20ul.%20Czarnowiejska%206%2C%20Krak%C3%B3w",
-      "ageMin": 36,
+      "ageMin": 37,
       "ageMax": 49,
-      "ageLabel": "36–49 lat",
+      "ageLabel": "37–49 lat",
       "language": "pl",
       "categories": [
         "speed",
@@ -2238,7 +2236,7 @@ window.ISKRA_DATA = {
       },
       "availability": "available",
       "availabilityLabel": null,
-      "description": "Szybkie randki w Krakowie dla singli w wieku 36–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "description": "Szybkie randki w Krakowie dla singli w wieku 37–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
     {
@@ -2395,6 +2393,58 @@ window.ISKRA_DATA = {
       "availability": "available",
       "availabilityLabel": null,
       "description": "Szybkie randki w Krakowie dla singli w wieku 31–43 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "sourceCheckedAt": null
+    },
+    {
+      "id": "minirandki-szybkie-randki-01-kr-2027-02-27",
+      "sourceId": "minirandki",
+      "sourceName": "MiniRandki.pl",
+      "organizer": "MiniRandki.pl",
+      "title": "Speed Dating 38–49 lat",
+      "url": "https://minirandki.pl/event/szybkie-randki-01-kr/?event_date=2027-02-27",
+      "date": "2027-02-27",
+      "dateNote": null,
+      "preliminaryDate": null,
+      "dateTBD": false,
+      "start": "17:00",
+      "end": "19:00",
+      "endApprox": true,
+      "venue": "Bikershot Pub",
+      "address": "ul. Czarnowiejska 6, Kraków",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bikershot%20Pub%2C%20ul.%20Czarnowiejska%206%2C%20Krak%C3%B3w",
+      "ageMin": 38,
+      "ageMax": 49,
+      "ageLabel": "38–49 lat",
+      "language": "pl",
+      "categories": [
+        "speed",
+        "promo"
+      ],
+      "badges": [],
+      "offers": [
+        {
+          "label": "Kobiety",
+          "price": 44.9,
+          "regularPrice": 60,
+          "status": "available",
+          "slots": null
+        },
+        {
+          "label": "Mężczyźni",
+          "price": 44.9,
+          "regularPrice": 60,
+          "status": "available",
+          "slots": null
+        }
+      ],
+      "price": {
+        "from": 44.9,
+        "to": 44.9,
+        "note": null
+      },
+      "availability": "available",
+      "availabilityLabel": null,
+      "description": "Szybkie randki w Krakowie dla singli w wieku 38–49 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
     {
