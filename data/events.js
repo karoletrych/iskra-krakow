@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2026-12-29T13:41:33.570Z",
+  "generatedAt": "2026-12-29T21:52:30.403Z",
   "city": "Kraków",
   "sources": [
     {
@@ -86,111 +86,6 @@ window.ISKRA_DATA = {
   ],
   "events": [
     {
-      "id": "minirandki-speed-dating-20-kr-2026-12-29",
-      "sourceId": "minirandki",
-      "sourceName": "MiniRandki.pl",
-      "organizer": "MiniRandki.pl",
-      "title": "English Speed Dating 32–44",
-      "url": "https://minirandki.pl/event/speed-dating-20-kr/?event_date=2026-12-29",
-      "date": "2026-12-29",
-      "dateNote": null,
-      "preliminaryDate": null,
-      "dateTBD": false,
-      "start": "19:00",
-      "end": "21:00",
-      "endApprox": true,
-      "venue": "Lokalizacja podana wkrótce",
-      "address": "Kraków",
-      "mapUrl": null,
-      "ageMin": 32,
-      "ageMax": 44,
-      "ageLabel": "32–44 lat",
-      "language": "en",
-      "categories": [
-        "speed",
-        "english"
-      ],
-      "badges": [
-        "English"
-      ],
-      "offers": [
-        {
-          "label": "Kobiety",
-          "price": 19.9,
-          "regularPrice": 50,
-          "status": "waitlist",
-          "slots": null
-        },
-        {
-          "label": "Mężczyźni",
-          "price": 59.9,
-          "regularPrice": 80,
-          "status": "waitlist",
-          "slots": null
-        }
-      ],
-      "price": {
-        "from": 19.9,
-        "to": 59.9,
-        "note": null
-      },
-      "availability": "soldout",
-      "availabilityLabel": null,
-      "description": "English Speed Dating in Kraków for singles aged 32–44. You will meet around a dozen new people in short 5–7 minute conversations; if the spark is mutual, you get each other's contact details. The event is conducted in English.",
-      "sourceCheckedAt": null
-    },
-    {
-      "id": "minirandki-szybkie-randki-19-kr-2026-12-29",
-      "sourceId": "minirandki",
-      "sourceName": "MiniRandki.pl",
-      "organizer": "MiniRandki.pl",
-      "title": "Szybkie Randki 45+",
-      "url": "https://minirandki.pl/event/szybkie-randki-19-kr/?event_date=2026-12-29",
-      "date": "2026-12-29",
-      "dateNote": null,
-      "preliminaryDate": null,
-      "dateTBD": false,
-      "start": "19:00",
-      "end": "21:00",
-      "endApprox": true,
-      "venue": "Lokalizacja podana wkrótce",
-      "address": "Kraków",
-      "mapUrl": null,
-      "ageMin": 45,
-      "ageMax": null,
-      "ageLabel": "45+",
-      "language": "pl",
-      "categories": [
-        "speed"
-      ],
-      "badges": [],
-      "offers": [
-        {
-          "label": "Kobiety",
-          "price": 69.9,
-          "regularPrice": 80,
-          "status": "waitlist",
-          "slots": null
-        },
-        {
-          "label": "Mężczyźni",
-          "price": 49.9,
-          "regularPrice": 80,
-          "status": "waitlist",
-          "slots": null
-        }
-      ],
-      "price": {
-        "from": 49.9,
-        "to": 69.9,
-        "note": null
-      },
-      "availability": "soldout",
-      "availabilityLabel": null,
-      "description": "Szybkie randki w Krakowie dla singli w wieku 45+ lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
-      "sourceCheckedAt": null
-    },
-    {
       "id": "minirandki-speed-dating-18-kr-2027-01-02",
       "sourceId": "minirandki",
       "sourceName": "MiniRandki.pl",
@@ -226,7 +121,7 @@ window.ISKRA_DATA = {
         },
         {
           "label": "Mężczyźni",
-          "price": 39.9,
+          "price": 34.9,
           "regularPrice": 60,
           "status": "available",
           "slots": null
@@ -234,7 +129,7 @@ window.ISKRA_DATA = {
       ],
       "price": {
         "from": 19.9,
-        "to": 39.9,
+        "to": 34.9,
         "note": null
       },
       "availability": "available",
@@ -280,7 +175,7 @@ window.ISKRA_DATA = {
           "label": "Mężczyźni",
           "price": 129.9,
           "regularPrice": 140,
-          "status": "available",
+          "status": "waitlist",
           "slots": null
         }
       ],
@@ -544,7 +439,7 @@ window.ISKRA_DATA = {
           "price": 69,
           "regularPrice": 79,
           "status": "available",
-          "slots": 3
+          "slots": 2
         }
       ],
       "price": {
@@ -1017,7 +912,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 4
+          "slots": 3
         }
       ],
       "price": {
@@ -1227,8 +1122,8 @@ window.ISKRA_DATA = {
           "label": "Mężczyźni",
           "price": 69,
           "regularPrice": 79,
-          "status": "available",
-          "slots": 2
+          "status": "waitlist",
+          "slots": 0
         }
       ],
       "price": {
@@ -1495,7 +1390,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 3
+          "slots": 2
         }
       ],
       "price": {
