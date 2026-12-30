@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2026-12-29T21:52:30.403Z",
+  "generatedAt": "2026-12-30T12:57:01.533Z",
   "city": "Kraków",
   "sources": [
     {
@@ -912,7 +912,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 3
+          "slots": 2
         }
       ],
       "price": {
@@ -1389,8 +1389,8 @@ window.ISKRA_DATA = {
           "label": "Mężczyźni",
           "price": 39.9,
           "regularPrice": null,
-          "status": "available",
-          "slots": 2
+          "status": "waitlist",
+          "slots": 0
         }
       ],
       "price": {
