@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:16:04.049Z",
+  "generatedAt": "2026-12-31T21:27:39.947Z",
   "city": "Kraków",
   "sources": [
     {
@@ -120,7 +120,7 @@
         },
         {
           "label": "Mężczyźni",
-          "price": 39.9,
+          "price": 44.9,
           "regularPrice": 60,
           "status": "available",
           "slots": null
@@ -128,7 +128,7 @@
       ],
       "price": {
         "from": 19.9,
-        "to": 39.9,
+        "to": 44.9,
         "note": null
       },
       "availability": "available",
@@ -904,7 +904,7 @@
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 3
+          "slots": 2
         },
         {
           "label": "Mężczyźni",
