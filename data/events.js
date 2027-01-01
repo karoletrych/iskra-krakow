@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2026-12-31T21:27:39.947Z",
+  "generatedAt": "2027-01-01T13:47:41.898Z",
   "city": "Kraków",
   "sources": [
     {
@@ -438,8 +438,8 @@ window.ISKRA_DATA = {
           "label": "Mężczyźni",
           "price": 69,
           "regularPrice": 79,
-          "status": "available",
-          "slots": 1
+          "status": "waitlist",
+          "slots": 0
         }
       ],
       "price": {
@@ -904,8 +904,8 @@ window.ISKRA_DATA = {
           "label": "Kobiety",
           "price": 39.9,
           "regularPrice": null,
-          "status": "available",
-          "slots": 2
+          "status": "waitlist",
+          "slots": 0
         },
         {
           "label": "Mężczyźni",
@@ -920,7 +920,7 @@ window.ISKRA_DATA = {
         "to": 39.9,
         "note": null
       },
-      "availability": "available",
+      "availability": "soldout",
       "availabilityLabel": null,
       "description": "Speed dating dla grupy 32-45 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór. To duża edycja: na parkiecie jest 50 osób lub więcej, więc rozmów jest naprawdę sporo.",
       "sourceCheckedAt": null
@@ -1170,7 +1170,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 10
+          "slots": 9
         },
         {
           "label": "Mężczyźni",
