@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2027-01-01T13:47:41.898Z",
+  "generatedAt": "2027-01-01T21:44:14.140Z",
   "city": "Kraków",
   "sources": [
     {
@@ -123,7 +123,7 @@ window.ISKRA_DATA = {
           "label": "Mężczyźni",
           "price": 44.9,
           "regularPrice": 60,
-          "status": "available",
+          "status": "waitlist",
           "slots": null
         }
       ],
@@ -904,15 +904,15 @@ window.ISKRA_DATA = {
           "label": "Kobiety",
           "price": 39.9,
           "regularPrice": null,
-          "status": "waitlist",
-          "slots": 0
+          "status": "available",
+          "slots": 3
         },
         {
           "label": "Mężczyźni",
           "price": 39.9,
           "regularPrice": null,
-          "status": "waitlist",
-          "slots": 0
+          "status": "available",
+          "slots": 2
         }
       ],
       "price": {
@@ -920,7 +920,7 @@ window.ISKRA_DATA = {
         "to": 39.9,
         "note": null
       },
-      "availability": "soldout",
+      "availability": "available",
       "availabilityLabel": null,
       "description": "Speed dating dla grupy 32-45 lat, Kraków. Kilkanaście krótkich rozmów w jeden wieczór. To duża edycja: na parkiecie jest 50 osób lub więcej, więc rozmów jest naprawdę sporo.",
       "sourceCheckedAt": null
@@ -1383,7 +1383,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 3
+          "slots": 2
         },
         {
           "label": "Mężczyźni",
@@ -1490,7 +1490,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 13
+          "slots": 12
         },
         {
           "label": "Mężczyźni",
@@ -1824,7 +1824,7 @@ window.ISKRA_DATA = {
       "sourceId": "minirandki",
       "sourceName": "MiniRandki.pl",
       "organizer": "MiniRandki.pl",
-      "title": "Speed Dating 26–38 lat",
+      "title": "Speed Dating 27–39 lat",
       "url": "https://minirandki.pl/event/speed-dating-16-kr/?event_date=2027-01-31",
       "date": "2027-01-31",
       "dateNote": null,
@@ -1836,9 +1836,9 @@ window.ISKRA_DATA = {
       "venue": "Classic Rock Club",
       "address": "ul. Rajska 24, Kraków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Classic%20Rock%20Club%2C%20ul.%20Rajska%2024%2C%20Krak%C3%B3w",
-      "ageMin": 26,
-      "ageMax": 38,
-      "ageLabel": "26–38 lat",
+      "ageMin": 27,
+      "ageMax": 39,
+      "ageLabel": "27–39 lat",
       "language": "pl",
       "categories": [
         "speed",
@@ -1868,7 +1868,7 @@ window.ISKRA_DATA = {
       },
       "availability": "available",
       "availabilityLabel": null,
-      "description": "Szybkie randki w Krakowie dla singli w wieku 26–38 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "description": "Szybkie randki w Krakowie dla singli w wieku 27–39 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
     {
@@ -2139,7 +2139,7 @@ window.ISKRA_DATA = {
       "sourceId": "minirandki",
       "sourceName": "MiniRandki.pl",
       "organizer": "MiniRandki.pl",
-      "title": "Speed Dating 25–37 lat",
+      "title": "Speed Dating 26–38 lat",
       "url": "https://minirandki.pl/event/szybkie-randki-04-kr/?event_date=2027-02-14",
       "date": "2027-02-14",
       "dateNote": null,
@@ -2151,9 +2151,9 @@ window.ISKRA_DATA = {
       "venue": "Classic Rock Club",
       "address": "ul. Rajska 24, Kraków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Classic%20Rock%20Club%2C%20ul.%20Rajska%2024%2C%20Krak%C3%B3w",
-      "ageMin": 25,
-      "ageMax": 37,
-      "ageLabel": "25–37 lat",
+      "ageMin": 26,
+      "ageMax": 38,
+      "ageLabel": "26–38 lat",
       "language": "pl",
       "categories": [
         "speed",
@@ -2183,7 +2183,7 @@ window.ISKRA_DATA = {
       },
       "availability": "available",
       "availabilityLabel": null,
-      "description": "Szybkie randki w Krakowie dla singli w wieku 25–37 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
+      "description": "Szybkie randki w Krakowie dla singli w wieku 26–38 lat. Kilkanaście 5–7-minutowych rozmów przy stolikach w luźnej atmosferze, a po nich szansa na wymianę kontaktów, jeśli sympatia jest obustronna.",
       "sourceCheckedAt": null
     },
     {
