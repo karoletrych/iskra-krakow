@@ -1,6 +1,6 @@
 // Plik generowany automatycznie przez scripts/update.mjs – nie edytuj ręcznie.
 window.ISKRA_DATA = {
-  "generatedAt": "2027-01-01T21:44:14.140Z",
+  "generatedAt": "2027-01-02T12:24:00.951Z",
   "city": "Kraków",
   "sources": [
     {
@@ -114,7 +114,7 @@ window.ISKRA_DATA = {
       "offers": [
         {
           "label": "Kobiety",
-          "price": 19.9,
+          "price": 9.9,
           "regularPrice": 60,
           "status": "available",
           "slots": null
@@ -128,7 +128,7 @@ window.ISKRA_DATA = {
         }
       ],
       "price": {
-        "from": 19.9,
+        "from": 9.9,
         "to": 44.9,
         "note": null
       },
@@ -173,7 +173,7 @@ window.ISKRA_DATA = {
         },
         {
           "label": "Mężczyźni",
-          "price": 129.9,
+          "price": 119.9,
           "regularPrice": 140,
           "status": "waitlist",
           "slots": null
@@ -181,7 +181,7 @@ window.ISKRA_DATA = {
       ],
       "price": {
         "from": 9.9,
-        "to": 129.9,
+        "to": 119.9,
         "note": null
       },
       "availability": "available",
@@ -374,7 +374,7 @@ window.ISKRA_DATA = {
       "offers": [
         {
           "label": "Kobiety",
-          "price": 29.9,
+          "price": 19.9,
           "regularPrice": 50,
           "status": "available",
           "slots": null
@@ -388,7 +388,7 @@ window.ISKRA_DATA = {
         }
       ],
       "price": {
-        "from": 29.9,
+        "from": 19.9,
         "to": 99.9,
         "note": null
       },
@@ -537,7 +537,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 5
+          "slots": 4
         },
         {
           "label": "Mężczyźni",
@@ -688,22 +688,22 @@ window.ISKRA_DATA = {
       "offers": [
         {
           "label": "Kobiety",
-          "price": 69.9,
+          "price": 59.9,
           "regularPrice": 80,
           "status": "available",
           "slots": null
         },
         {
           "label": "Mężczyźni",
-          "price": 59.9,
+          "price": 39.9,
           "regularPrice": 80,
           "status": "available",
           "slots": null
         }
       ],
       "price": {
-        "from": 59.9,
-        "to": 69.9,
+        "from": 39.9,
+        "to": 59.9,
         "note": null
       },
       "availability": "available",
@@ -905,14 +905,14 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 3
+          "slots": 1
         },
         {
           "label": "Mężczyźni",
           "price": 39.9,
           "regularPrice": null,
-          "status": "available",
-          "slots": 2
+          "status": "waitlist",
+          "slots": 0
         }
       ],
       "price": {
@@ -1383,7 +1383,7 @@ window.ISKRA_DATA = {
           "price": 39.9,
           "regularPrice": null,
           "status": "available",
-          "slots": 2
+          "slots": 1
         },
         {
           "label": "Mężczyźni",
